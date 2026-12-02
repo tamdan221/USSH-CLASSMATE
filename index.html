@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>USSH ClassMate — Không gian Giao tiếp Học thuật & Đời sống Nhân văn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ussh: {
+              crimson: '#8A1C24',
+              red: '#B2222B',
+              terracotta: '#C84B31',
+              forest: '#1B4332',
+              cream: '#FAF7F2',
+              sand: '#F3EDE4',
+              amber: '#D97706'
+            }
+          },
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FAF7F2;
+      color: #1C1917;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1px solid #E7DFD5;
+      box-shadow: 0 2px 10px rgba(28, 25, 23, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .editorial-card:hover {
+      border-color: #C84B31;
+      box-shadow: 0 10px 25px -8px rgba(138, 28, 36, 0.12);
+      transform: translateY(-2px);
+    }
+    .nav-item-active {
+      background-color: #8A1C24;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(138, 28, 36, 0.22);
+    }
+    input, textarea, select {
+      font-size: 16px !important;
+    }
+    @media (min-width: 640px) {
+      input, textarea, select {
+        font-size: 0.875rem !important;
+      }
+    }
+    @keyframes softWave {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.5; }
+    }
+    .speaking-pulse {
+      animation: softWave 0.95s ease-in-out infinite;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 lg:pb-10 selection:bg-amber-200 selection:text-stone-900">
+
+  <!-- Toast Thông Báo -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[80] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== MÀN HÌNH CHÀO MỞ ĐẦU (EDITORIAL WELCOME) ==================== -->
+  <div id="welcome-splash" class="fixed inset-0 z-[70] bg-[#FAF7F2] text-stone-900 flex flex-col justify-between p-5 sm:p-10 overflow-y-auto">
+    <div class="max-w-5xl w-full mx-auto flex items-center justify-between border-b border-stone-200 pb-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-ussh-crimson text-amber-100 font-display font-bold text-sm flex items-center justify-center shadow-xs">
+          NV
+        </div>
+        <div>
+          <span class="font-display font-bold text-base text-ussh-crimson">USSH ClassMate</span>
+          <span class="hidden sm:inline text-xs text-stone-500 ml-2">• VNU-Hanoi Humanities Companion</span>
+        </div>
+      </div>
+      <button type="button" onclick="dismissWelcomeSplash(true)" class="text-xs font-bold text-stone-500 hover:text-ussh-crimson px-3 py-1.5 rounded-lg border border-stone-200 bg-white">
+        Vào thẳng trang chính →
+      </button>
+    </div>
+
+    <div class="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-6">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/80 border border-amber-200 text-amber-950 text-xs font-bold">
+          <span>🏛️</span>
+          <span>Đồng hành cùng sinh viên quốc tế & Nhân văn</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-stone-900 leading-[1.15] tracking-tight">
+          Học tập & sống tự tin giữa giảng đường <span class="text-ussh-crimson italic">Nhân văn</span>.
+        </h1>
+
+        <p class="text-sm sm:text-base text-stone-600 leading-relaxed max-w-xl">
+          Từ những buổi giảng tốc độ nhanh, 6 thanh điệu tiếng Việt, tiếng lóng thảo luận nhóm đến bữa cơm căng-tin hay 15 phút cà phê làm quen — mọi thứ được gói gọn trên một bàn làm việc duy nhất.
+        </p>
+
+        <!-- Chọn nhanh ngôn ngữ mẹ đẻ -->
+        <div class="space-y-2 pt-1">
+          <label class="text-xs font-extrabold uppercase tracking-wider text-stone-500">1. Chọn ngôn ngữ hiển thị của bạn:</label>
+          <div id="splash-lang-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="button" onclick="dismissWelcomeSplash(false)" class="px-6 py-3.5 rounded-2xl bg-ussh-crimson hover:bg-ussh-red text-white font-bold text-sm shadow-md flex items-center gap-2 transition-all">
+            <span>Khám phá ngay</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="previewSplashVoice(this)" class="px-4 py-3.5 rounded-2xl bg-white hover:bg-stone-100 border border-stone-300 text-stone-800 font-bold text-xs sm:text-sm flex items-center gap-2">
+            <i data-lucide="volume-2" class="w-4 h-4 text-ussh-crimson"></i>
+            <span>Nghe lời chào 5 tiếng</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thẻ Lời Chào Động 5 Ngôn Ngữ -->
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl bg-ussh-crimson text-white p-6 sm:p-8 shadow-xl relative overflow-hidden space-y-5">
+          <div class="flex items-center justify-between text-xs text-amber-200/90 font-semibold">
+            <span id="splash-flag-lang">🇻🇳 Tiếng Việt</span>
+            <span>0.75x – 1.0x Voice</span>
+          </div>
+          <div id="splash-greeting-box" class="space-y-2 min-h-[116px] flex flex-col justify-center">
+            <div id="splash-greeting-word" class="font-display text-3xl sm:text-4xl font-bold text-amber-200 leading-tight">
+              Xin chào bạn!
+            </div>
+            <p id="splash-greeting-sub" class="text-xs sm:text-sm text-rose-100 leading-relaxed">
+              Hãy hít thở thật chậm, nói rõ ràng — mỗi ngày chúng ta học thêm một chút nhé.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/15 grid grid-cols-5 gap-1.5 text-center text-[11px] font-bold">
+            <button type="button" onclick="selectSplashGreeting(0)" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20">VI</button>
+            <button type="button" onclick="selectSplashGreeting(1)" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20">EN</button>
+            <button type="button" onclick="selectSplashGreeting(2)" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20">KO</button>
+            <button type="button" onclick="selectSplashGreeting(3)" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20">JA</button>
+            <button type="button" onclick="selectSplashGreeting(4)" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20">ZH</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl w-full mx-auto text-center text-[11px] text-stone-400 pt-2">
+      Thiết kế dành riêng cho cộng đồng sinh viên Trường Đại học Khoa học Xã hội và Nhân văn (VNU-USSH)
+    </div>
+  </div>
+
+  <!-- ==================== THANH ĐIỀU HƯỚNG TRÊN CÙNG (CLEAN EDITORIAL HEADER) ==================== -->
+  <header class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-stone-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Logo & Tên Thương Hiệu -->
+      <button type="button" onclick="switchSection('home')" class="flex items-center gap-2.5 text-left shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-ussh-crimson text-amber-100 font-display font-bold text-sm flex items-center justify-center shadow-xs">
+          NV
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-bold text-base sm:text-lg text-stone-900 tracking-tight">USSH ClassMate</span>
+            <span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold">STUDIO</span>
+          </div>
+          <p class="text-[11px] text-stone-500 hidden sm:block">Giao tiếp học thuật & Đời sống Nhân văn</p>
+        </div>
+      </button>
+
+      <!-- Điều Hướng Desktop -->
+      <nav class="hidden lg:flex items-center gap-1 bg-stone-200/60 p-1 rounded-2xl">
+        <button type="button" data-nav="home" onclick="switchSection('home')" class="nav-btn nav-item-active px-3.5 py-1.5 rounded-xl text-xs font-bold text-stone-700 transition-all">Tổng quan</button>
+        <button type="button" data-nav="phrasebook" onclick="switchSection('phrasebook')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-stone-700 hover:text-ussh-crimson transition-all">Tình huống</button>
+        <button type="button" data-nav="practice" onclick="switchSection('practice')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-stone-700 hover:text-ussh-crimson transition-all">Thanh điệu & Luyện nói</button>
+        <button type="button" data-nav="translator" onclick="switchSection('translator')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-stone-700 hover:text-ussh-crimson transition-all">Dịch ngữ cảnh & Slide</button>
+        <button type="button" data-nav="culture" onclick="switchSection('culture')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-stone-700 hover:text-ussh-crimson transition-all">Hiểu nhầm</button>
+        <button type="button" data-nav="community" onclick="switchSection('community')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-stone-700 hover:text-ussh-crimson transition-all">Hỏi ẩn danh & Cà phê 15'</button>
+      </nav>
+
+      <!-- Công Cụ Nhanh: Cặp Ngôn Ngữ + Tốc Độ Giọng Đọc -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="flex items-center bg-white border border-stone-200 rounded-xl px-2 py-1 text-xs font-bold shadow-2xs">
+          <select id="header-native-lang" onchange="changeNativeLanguage(this.value)" class="bg-transparent text-stone-800 focus:outline-none cursor-pointer">
+            <option value="vi">🇻🇳 Việt</option>
+            <option value="en">🇬🇧 Anh</option>
+            <option value="ko">🇰🇷 Hàn</option>
+            <option value="ja">🇯🇵 Nhật</option>
+            <option value="zh">🇨🇳 Trung</option>
+          </select>
+          <span class="text-stone-400 mx-1">→</span>
+          <select id="header-target-lang" onchange="changeTargetLanguage(this.value)" class="bg-transparent text-ussh-crimson focus:outline-none cursor-pointer">
+            <option value="ko">🇰🇷 Hàn</option>
+            <option value="vi">🇻🇳 Việt</option>
+            <option value="en">🇬🇧 Anh</option>
+            <option value="ja">🇯🇵 Nhật</option>
+            <option value="zh">🇨🇳 Trung</option>
+          </select>
+        </div>
+
+        <div class="flex items-center bg-white border border-stone-200 rounded-xl p-0.5 text-[11px] font-extrabold">
+          <button type="button" data-rate="0.75" onclick="setUnifiedSpeechRate(0.75)" class="rate-btn px-2 py-1 rounded-lg text-stone-600 hover:bg-stone-100">0.75x</button>
+          <button type="button" data-rate="1" onclick="setUnifiedSpeechRate(1)" class="rate-btn px-2 py-1 rounded-lg bg-ussh-crimson text-white">1.0x</button>
+        </div>
+
+        <button type="button" onclick="openWelcomeSplashAgain()" title="Xem lại lời chào" class="hidden sm:flex w-8 h-8 rounded-xl bg-white border border-stone-200 hover:border-ussh-crimson items-center justify-center text-stone-600 hover:text-ussh-crimson">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-8">
+
+    <!-- 1. TỔNG QUAN (BENTO DASHBOARD MỚI) -->
+    <section id="section-home" class="space-y-6">
+      <!-- BENTO TOP ROW: 7 Cột Giới Thiệu + 5 Cột Thẻ Gợi Ý Hôm Nay -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 rounded-3xl bg-white border border-stone-200 p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-xs">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-rose-50 text-ussh-crimson border border-rose-200 text-xs font-extrabold">
+                ✦ Bàn làm việc song ngữ Nhân văn
+              </span>
+              <span class="text-xs font-semibold text-stone-400">5 ngôn ngữ • Việt · Anh · Hàn · Nhật · Trung</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-stone-900 leading-tight">
+              Nghe kịp bài giảng, hiểu đúng sắc thái, tự tin kết bạn quanh trường.
+            </h2>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Tra cứu tức thì câu nói trên lớp, phân biệt 6 thanh điệu tiếng Việt, giải thích trọn ý từ khóa trên slide và kết nối 15 phút cà phê với bạn học USSH.
+            </p>
+          </div>
+
+          <!-- Thanh Tìm Kiếm Tổng Hợp -->
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="home-search-input" type="text" onkeyup="if(event.key==='Enter') handleHomeSearch()" placeholder="Tìm mẫu câu, tiếng lóng, thanh điệu hoặc từ khóa..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#FAF7F2] border border-stone-200 focus:border-ussh-crimson focus:bg-white focus:outline-none text-sm" />
+            </div>
+            <button type="button" onclick="handleHomeSearch()" class="px-5 py-3 rounded-2xl bg-ussh-crimson hover:bg-ussh-red text-white font-bold text-sm flex items-center justify-center gap-2 shrink-0 shadow-xs">
+              <span>Tra cứu</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cột Phải: Thẻ Luyện Nhanh Trong Ngày + Tiến Độ -->
+        <div class="lg:col-span-5 rounded-3xl bg-ussh-forest text-white p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-sm">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-200">Câu mở lời hữu ích hôm nay</span>
+              <button type="button" onclick="speakUnifiedVoice('Thưa thầy cô, chỗ này em chưa nghe kịp, thầy cô nói chậm lại một chút được không ạ?', 'vi', this)" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5 text-amber-300"></i>
+                <span>Nghe mẫu</span>
+              </button>
+            </div>
+            <p class="font-display text-lg sm:text-xl font-bold text-amber-200 leading-snug pt-1">
+              “Thưa thầy/cô, chỗ này em chưa nghe kịp, thầy/cô nói chậm lại một chút được không ạ?”
+            </p>
+            <p class="text-xs text-emerald-100/90 leading-relaxed">
+              Mẹo nhỏ: Thêm chữ <strong>“ạ”</strong> ở cuối và nói rõ mình là sinh viên quốc tế giúp giảng viên tự động điều chỉnh nhịp giảng dễ nghe hơn.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 pt-3 border-t border-white/15 text-center">
+            <div class="rounded-2xl bg-white/10 p-2.5">
+              <div id="stat-listened" class="text-xl font-extrabold text-amber-300">0</div>
+              <div class="text-[11px] text-emerald-100">Câu đã nghe</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-2.5">
+              <div id="stat-mastered" class="text-xl font-extrabold text-amber-300">0</div>
+              <div class="text-[11px] text-emerald-100">Từ đã thuộc</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-2.5">
+              <div id="stat-recorded" class="text-xl font-extrabold text-amber-300">0</div>
+              <div class="text-[11px] text-emerald-100">Lượt luyện âm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BENTO GRID 6 PHÂN KHU CHỨC NĂNG -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <button type="button" onclick="switchSection('phrasebook')" class="editorial-card rounded-3xl p-5 text-left flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-2xl bg-rose-50 text-ussh-crimson flex items-center justify-center">
+              <i data-lucide="message-square-quote" class="w-5 h-5"></i>
+            </span>
+            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700">Giảng đường & Đời sống</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-stone-900">Tình huống giao tiếp & Thẻ chữ to</h3>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">Xin nói chậm, thảo luận nhóm, mua đồ ăn quanh trường, hỏi xe buýt & thông báo KTX — kèm phóng to Show Card.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="switchSection('practice')" class="editorial-card rounded-3xl p-5 text-left flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center">
+              <i data-lucide="audio-waveform" class="w-5 h-5"></i>
+            </span>
+            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-50 text-amber-900">6 Thanh điệu • Bắc-Trung-Nam</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-stone-900">Thanh điệu, Ngữ âm & Thu âm đối chiếu</h3>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">Luyện phân biệt 6 thanh tiếng Việt, đối chiếu giọng Bắc – Trung – Nam, thu âm giọng bạn và ôn Flashcard.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="switchSection('translator')" class="editorial-card rounded-3xl p-5 text-left flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-2xl bg-emerald-50 text-ussh-forest flex items-center justify-center">
+              <i data-lucide="languages" class="w-5 h-5"></i>
+            </span>
+            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-50 text-ussh-forest">Slide & Tiếng lóng</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-stone-900">Dịch ngữ cảnh & Giải thích từ khóa Slide</h3>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">Diễn giải trọn ý từ khóa ngắn trên slide bài giảng sang 5 tiếng, cảnh báo dịch sai nghĩa đen và tra tiếng lóng sinh viên.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="switchSection('culture')" class="editorial-card rounded-3xl p-5 text-left flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-2xl bg-purple-50 text-purple-800 flex items-center justify-center">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </span>
+            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-purple-50 text-purple-900">Góc nhìn văn hóa</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-stone-900">Giải mã hiểu nhầm văn hóa</h3>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">Hiểu đúng ẩn ý đằng sau “Để mình xem lại”, “Ăn cơm chưa?” hay cách xưng hô thân mật trên giảng đường.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="switchSection('community')" class="md:col-span-2 editorial-card rounded-3xl p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-white to-amber-50/60">
+          <div class="space-y-1.5 max-w-xl">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-ussh-crimson text-white text-[11px] font-bold">Cà phê 15' + Hỏi ẩn danh 🎭</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-stone-900">Đồng hành bạn mới sang, Cà phê 15' & Giải mã câu đùa trên lớp</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">Đăng lời mời cà phê làm quen/học bài quanh trường, mở khung chat trực tiếp 1–1 hoặc đặt câu hỏi ẩn danh để đỡ ngại trên giảng đường lớn.</p>
+          </div>
+          <span class="px-4 py-2.5 rounded-2xl bg-stone-900 text-white text-xs font-bold shrink-0 self-start sm:self-center">
+            Mở góc kết nối →
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. TÌNH HUỐNG GIAO TIẾP & THẺ CHỮ TO -->
+    <section id="section-phrasebook" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">Tình huống giảng đường & Đời sống</h2>
+          <p class="text-sm text-stone-600 mt-1">Nghe đồng bộ 5 ngôn ngữ hoặc bấm <strong>Phóng to</strong> để đưa màn hình cho giảng viên, bạn học hoặc cô chú bán hàng xem.</p>
+        </div>
+        <input id="phrase-filter-input" type="text" oninput="renderPhrases()" placeholder="Lọc nhanh tình huống..." class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm w-full sm:w-64 focus:outline-none focus:border-ussh-crimson" />
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-cat="all" onclick="filterPhraseCategory('all')" class="cat-tab px-3.5 py-1.5 rounded-full bg-ussh-crimson text-white text-xs font-bold">Tất cả</button>
+        <button type="button" data-cat="lecture" onclick="filterPhraseCategory('lecture')" class="cat-tab px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700 text-xs font-bold">1. Nghe giảng nhanh</button>
+        <button type="button" data-cat="speaking" onclick="filterPhraseCategory('speaking')" class="cat-tab px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700 text-xs font-bold">2. Giơ tay xin nói chậm</button>
+        <button type="button" data-cat="group" onclick="filterPhraseCategory('group')" class="cat-tab px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700 text-xs font-bold">3. Thảo luận nhóm</button>
+        <button type="button" data-cat="daily" onclick="filterPhraseCategory('daily')" class="cat-tab px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700 text-xs font-bold">4. Mua sắm, Xe buýt & KTX</button>
+      </div>
+
+      <div id="phrases-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 3. THANH ĐIỆU, NGỮ ÂM & LUYỆN NÓI -->
+    <section id="section-practice" class="hidden space-y-6">
+      <div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">6 Thanh điệu, Ngữ âm vùng miền & Thu âm đối chiếu</h2>
+        <p class="text-sm text-stone-600 mt-1">Giải quyết khó khăn phát âm 6 thanh tiếng Việt, làm quen giọng Bắc – Trung – Nam và thu âm kiểm tra giọng đọc của bạn.</p>
+      </div>
+
+      <!-- Khối 1: 6 Thanh Điệu & Bắc-Trung-Nam -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 editorial-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-rose-50 text-ussh-crimson text-xs font-extrabold">Phân biệt 6 thanh điệu</span>
+              <p class="text-xs text-stone-500 mt-1">Khác với 4 thanh tiếng Trung, tiếng Việt có 6 thanh điệu. Chạm từng ô để nghe rõ độ cao và độ gãy thanh.</p>
+            </div>
+            <select id="tone-drill-base-select" onchange="renderToneDrillGrid()" class="px-3 py-1.5 rounded-xl border border-stone-200 bg-[#FAF7F2] text-xs font-bold text-stone-800">
+              <option value="ma">ma – mà – má – mả – mã – mạ</option>
+              <option value="ba">ba – bà – bá – bả – bã – bạ</option>
+              <option value="la">la – là – lá – lả – lã – lạ</option>
+            </select>
+          </div>
+          <div id="tone-drill-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+          <button type="button" onclick="playFullSixToneSequence(this)" class="w-full py-2.5 rounded-2xl bg-ussh-crimson hover:bg-ussh-red text-white text-xs font-bold flex items-center justify-center gap-2">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+            <span>Nghe liền mạch cả 6 thanh</span>
+          </button>
+        </div>
+
+        <div class="lg:col-span-6 editorial-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-extrabold">Ngữ âm Bắc – Trung – Nam</span>
+            <p class="text-xs text-stone-500 mt-1">So sánh cách nói quen thuộc ở giảng đường Hà Nội với bạn bè miền Trung và miền Nam.</p>
+          </div>
+          <div id="regional-dialect-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Khối 2: Thu Âm Đối Chiếu & Flashcard -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 editorial-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-ussh-forest text-xs font-extrabold">Phòng thu âm đối chiếu</span>
+            <select id="practice-sentence-select" onchange="loadPracticeSentence()" class="px-2.5 py-1.5 rounded-xl border border-stone-200 text-xs font-bold max-w-[220px]"></select>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-stone-200 space-y-2">
+            <p id="practice-target-text" class="text-base sm:text-lg font-bold text-stone-900 leading-relaxed"></p>
+            <p id="practice-phonetic-text" class="text-xs text-stone-500 italic"></p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button type="button" onclick="speakPracticeTarget(1, this)" class="px-3.5 py-2 rounded-xl bg-ussh-crimson text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                <span>Nghe giọng mẫu</span>
+              </button>
+              <button type="button" onclick="speakPracticeTarget(0.75, this)" class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-stone-700 text-xs font-bold">
+                Nghe chậm 0.75x
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="record-toggle-btn" type="button" onclick="toggleVoiceRecording()" class="px-4 py-2.5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold flex items-center gap-2">
+              <i data-lucide="mic" class="w-4 h-4 text-rose-400"></i>
+              <span id="record-btn-label">Bấm thu âm giọng bạn</span>
+            </button>
+            <button id="play-my-recording-btn" type="button" onclick="playUserRecording()" class="hidden px-4 py-2.5 rounded-2xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span>Nghe lại bản thu</span>
+            </button>
+            <span id="recording-status-text" class="text-xs text-stone-500">Thu âm trực tiếp trên trình duyệt</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 editorial-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-stone-100 text-stone-800 text-xs font-extrabold">Flashcard thuật ngữ & tiếng lóng</span>
+            <span id="flashcard-counter-text" class="text-xs font-bold text-stone-500">Thẻ 1 / 9</span>
+          </div>
+
+          <div onclick="flipFlashcard()" class="cursor-pointer rounded-2xl bg-[#FAF7F2] border-2 border-dashed border-stone-300 hover:border-ussh-crimson p-6 min-h-[165px] flex flex-col items-center justify-center text-center space-y-2 transition-colors">
+            <span id="fc-badge-side" class="text-[11px] font-bold text-stone-400">Chạm vào thẻ để lật nghĩa</span>
+            <div id="fc-main-word" class="font-display text-2xl sm:text-3xl font-bold text-ussh-crimson">Tiểu luận</div>
+            <p id="fc-sub-detail" class="text-xs text-stone-600 max-w-md"></p>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="prevFlashcard()" class="px-3 py-2 rounded-xl border border-stone-200 text-xs font-bold">← Trước</button>
+              <button type="button" onclick="speakCurrentFlashcard(this)" class="px-3 py-2 rounded-xl bg-rose-50 text-ussh-crimson text-xs font-bold flex items-center gap-1">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                <span>Đọc thẻ</span>
+              </button>
+              <button type="button" onclick="nextFlashcard()" class="px-3 py-2 rounded-xl border border-stone-200 text-xs font-bold">Sau →</button>
+            </div>
+            <button type="button" onclick="rateFlashcard(true)" class="px-4 py-2 rounded-xl bg-ussh-forest text-white text-xs font-bold">
+              Đã thuộc ✓
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DỊCH NGỮ CẢNH, GIẢI THÍCH SLIDE & KHO TIẾNG LÓNG -->
+    <section id="section-translator" class="hidden space-y-6">
+      <div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">Dịch theo ngữ cảnh & Giải thích từ khóa Slide</h2>
+        <p class="text-sm text-stone-600 mt-1">Chọn đúng bối cảnh để nhận cách diễn đạt tự nhiên, tránh dịch nghĩa đen gây hiểu nhầm hoặc mở rộng từ khóa ngắn trên slide.</p>
+      </div>
+
+      <div class="editorial-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="trans-context-select" onchange="runIntegratedTranslate()" class="px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 text-xs font-extrabold text-amber-950">
+              <option value="slide">🧩 Giải thích trọn ý từ từ khóa Slide</option>
+              <option value="daily">🛍️ Giao tiếp đời sống & Mua sắm</option>
+              <option value="group">👥 Thảo luận nhóm thân mật</option>
+              <option value="academic">🎓 Học thuật & Trên lớp</option>
+            </select>
+            <select id="trans-source-lang" class="px-3 py-2 rounded-xl border border-stone-200 bg-white text-xs font-bold">
+              <option value="auto">Tự nhận diện</option>
+              <option value="vi">🇻🇳 Tiếng Việt</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="ko">🇰🇷 한국어</option>
+              <option value="ja">🇯🇵 日本語</option>
+              <option value="zh">🇨🇳 中文</option>
+            </select>
+            <span class="text-stone-400 font-bold">→</span>
+            <select id="trans-target-lang" onchange="runIntegratedTranslate()" class="px-3 py-2 rounded-xl border border-stone-200 bg-white text-xs font-bold text-ussh-crimson">
+              <option value="vi">🇻🇳 Tiếng Việt</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="ko">🇰🇷 한국어</option>
+              <option value="ja">🇯🇵 日本語</option>
+              <option value="zh">🇨🇳 中文</option>
+            </select>
+          </div>
+
+          <button type="button" onclick="runIntegratedTranslate()" class="px-4 py-2 rounded-xl bg-ussh-crimson text-white text-xs font-bold">
+            Phân tích & Dịch ngay
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold text-stone-500">Gợi ý nhanh:</span>
+          <button type="button" onclick="fillContextTransSample('Bản sắc văn hóa - Tiếp biến - Hội nhập', 'slide')" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-950 text-[11px] font-bold">🧩 Từ khóa Slide: Bản sắc - Tiếp biến</button>
+          <button type="button" onclick="fillContextTransSample('Ăn cơm chưa?', 'daily')" class="px-2.5 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold">Ăn cơm chưa?</button>
+          <button type="button" onclick="fillContextTransSample('Cái này bao nhiêu tiền ạ?', 'daily')" class="px-2.5 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold">Bao nhiêu tiền?</button>
+          <button type="button" onclick="fillContextTransSample('Để mình xem lại đã', 'group')" class="px-2.5 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-bold">Để mình xem lại đã</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <textarea id="trans-input-text" rows="4" placeholder="Nhập câu cần dịch hoặc 2–3 từ khóa ngắn trên slide bài giảng..." class="w-full p-4 rounded-2xl bg-[#FAF7F2] border border-stone-200 focus:border-ussh-crimson focus:bg-white focus:outline-none text-sm"></textarea>
+
+          <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-stone-200 flex flex-col justify-between gap-3">
+            <div id="trans-output-box" class="text-sm text-stone-800 leading-relaxed">
+              Kết quả diễn giải ngữ cảnh hoặc mở rộng ý từ khóa slide sẽ hiện tại đây...
+            </div>
+            <div class="flex items-center justify-end gap-2">
+              <button type="button" onclick="speakTranslatedOutput(this)" class="px-3 py-1.5 rounded-xl bg-ussh-crimson text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                <span>Đọc kết quả</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cảnh báo sắc thái & Options phân tầng -->
+        <div id="trans-nuance-panel" class="hidden space-y-2.5 pt-2 border-t border-stone-200">
+          <div id="trans-nuance-alert" class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 font-semibold leading-relaxed"></div>
+          <div id="trans-tiers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Kho Thuật Ngữ & Tiếng Lóng Sinh Viên -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display text-xl font-bold text-stone-900">Kho thuật ngữ & Tiếng lóng sinh viên USSH</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="filterGlossaryCat('all')" class="glo-tab px-3 py-1 rounded-full bg-stone-900 text-white text-xs font-bold">Tất cả</button>
+            <button type="button" onclick="filterGlossaryCat('slang')" class="glo-tab px-3 py-1 rounded-full bg-white border border-stone-200 text-stone-700 text-xs font-bold">Tiếng lóng nhóm</button>
+            <button type="button" onclick="filterGlossaryCat('academic')" class="glo-tab px-3 py-1 rounded-full bg-white border border-stone-200 text-stone-700 text-xs font-bold">Học vụ</button>
+            <button type="button" onclick="filterGlossaryCat('major')" class="glo-tab px-3 py-1 rounded-full bg-white border border-stone-200 text-stone-700 text-xs font-bold">Chuyên ngành</button>
+          </div>
+        </div>
+        <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- 5. GIẢI MÃ HIỂU NHẦM VĂN HÓA -->
+    <section id="section-culture" class="hidden space-y-5">
+      <div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">Mấy pha hiểu nhầm văn hóa hay gặp</h2>
+        <p class="text-sm text-stone-600 mt-1">So sánh hai góc nhìn để tránh lỡ nhịp khi làm việc nhóm hoặc trò chuyện hằng ngày.</p>
+      </div>
+      <div id="culture-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 6. HỎI ẨN DANH, GIẢI MÃ CÂU ĐÙA & CÀ PHÊ 15' -->
+    <section id="section-community" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">Đồng hành bạn mới, Cà phê 15' & Hỏi ẩn danh</h2>
+          <p class="text-sm text-stone-600 mt-1">Giảm cảm giác cô đơn xa nhà và ngại hỏi trên lớp đông — kết nối nhẹ nhàng 15 phút hoặc hỏi ẩn danh.</p>
+        </div>
+        <div class="flex items-center gap-1.5 bg-stone-200/70 p-1 rounded-2xl self-start">
+          <button type="button" id="subtab-buddies-btn" onclick="switchCommunitySubtab('buddies')" class="px-3.5 py-1.5 rounded-xl bg-ussh-crimson text-white text-xs font-bold">☕ Cà phê 15' & Đồng hành</button>
+          <button type="button" id="subtab-ask-btn" onclick="switchCommunitySubtab('ask')" class="px-3.5 py-1.5 rounded-xl text-stone-700 text-xs font-bold">🎭 Hỏi ẩn danh & Giải mã</button>
+        </div>
+      </div>
+
+      <!-- Panel 1: Cà phê 15' & Đồng hành bạn mới sang -->
+      <div id="community-buddies-panel" class="space-y-4">
+        <div class="editorial-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="togglePostCoffeeForm()" class="px-4 py-2 rounded-xl bg-ussh-crimson hover:bg-ussh-red text-white text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Đăng lời mời CF 15'</span>
+            </button>
+            <select id="buddy-purpose-filter" onchange="renderBuddies()" class="px-3 py-2 rounded-xl bg-[#FAF7F2] border border-stone-200 text-xs font-bold text-stone-800">
+              <option value="all">Tất cả mục đích</option>
+              <option value="newcomer">🤝 Đồng hành bạn mới sang</option>
+              <option value="exchange">🗣️ Làm quen & Giao lưu 15'</option>
+              <option value="study">📚 Học bài & Hỏi đáp nhanh</option>
+            </select>
+          </div>
+          <span class="text-xs text-stone-500">Hẹn gọn 15 phút quanh sân nhà E, thư viện hoặc căng-tin</span>
+        </div>
+
+        <!-- Form Tự Đăng Lời Mời Cà Phê 15' -->
+        <form id="post-coffee-form" onsubmit="submitMyCoffeePost(event)" class="hidden editorial-card rounded-3xl p-5 space-y-3 border-ussh-crimson/40">
+          <h3 class="font-display font-bold text-base text-ussh-crimson">Đăng thẻ mời Cà phê 15' của bạn</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input id="my-coffee-name" type="text" required placeholder="Tên & Khoa của bạn..." class="px-3 py-2 rounded-xl border border-stone-200 text-xs" />
+            <select id="my-coffee-purpose" class="px-3 py-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white">
+              <option value="newcomer">🤝 Mới sang cần bạn đồng hành</option>
+              <option value="exchange">🗣️ Làm quen / Giao lưu 15'</option>
+              <option value="study">📚 Học bài / Hỏi đáp nhanh</option>
+            </select>
+            <select id="my-coffee-spot" class="px-3 py-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white">
+              <option value="Sân nhà E">Sân nhà E</option>
+              <option value="Thư viện USSH">Thư viện USSH</option>
+              <option value="Căng-tin khuôn viên">Căng-tin khuôn viên</option>
+              <option value="Cổng chính Nguyễn Trãi">Cổng chính Nguyễn Trãi</option>
+            </select>
+            <select id="my-coffee-bill" class="px-3 py-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white">
+              <option value="Chia bill (Campuchia)">Chia bill (Campuchia)</option>
+              <option value="Mình mời nước làm quen">Mình mời nước làm quen</option>
+              <option value="Ngồi ghế đá trò chuyện">Ngồi ghế đá trò chuyện</option>
+            </select>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="my-coffee-note" type="text" required placeholder="Lời nhắn ngắn (VD: Mới sang chưa rành đường/môn học, cần bạn ngồi cùng 15 phút...)" class="flex-1 px-3 py-2 rounded-xl border border-stone-200 text-xs" />
+            <button type="submit" class="px-5 py-2 rounded-xl bg-ussh-forest text-white text-xs font-bold shrink-0">Đăng thẻ mời</button>
+          </div>
+        </form>
+
+        <div id="buddies-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Panel 2: Hỏi Ẩn Danh & Giải Mã Câu Đùa Trên Lớp -->
+      <div id="community-ask-panel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5">
+          <form onsubmit="submitAskPost(event)" class="editorial-card rounded-3xl p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-lg text-stone-900">Đặt câu hỏi giải mã</h3>
+              <label class="inline-flex items-center gap-1.5 text-xs font-bold text-ussh-crimson cursor-pointer bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200">
+                <input id="ask-anonymous-toggle" type="checkbox" onchange="toggleAskAnonymousMode()" class="accent-ussh-crimson" />
+                <span>🎭 Hỏi ẩn danh</span>
+              </label>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-stone-600 block mb-1">Chủ đề thắc mắc</label>
+              <select id="ask-type-input" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white">
+                <option value="slang_joke">😂 Giải mã câu nói nhanh / câu đùa trên lớp</option>
+                <option value="decode">📖 Giải thích ý từ khóa slide bài giảng</option>
+                <option value="discuss">💬 Cách diễn đạt khi thảo luận nhóm</option>
+              </select>
+            </div>
+            <input id="ask-author-input" type="text" required placeholder="Tên hoặc biệt danh của bạn..." class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs" />
+            <input id="ask-course-input" type="text" required placeholder="Môn học / Tình huống (VD: Nhập môn Xã hội học)" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs" />
+            <textarea id="ask-content-input" rows="3" required placeholder="Gõ câu thầy cô hoặc bạn bè vừa nói khiến bạn chưa rõ..." class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs"></textarea>
+            <button type="submit" class="w-full py-2.5 rounded-2xl bg-ussh-crimson text-white text-xs font-bold">Gửi câu hỏi lên bảng tin</button>
+          </form>
+        </div>
+        <div id="ask-posts-list" class="lg:col-span-7 space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER GỌN NHẸ ==================== -->
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-8 pb-4 mt-8 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+    <span>USSH ClassMate • Không gian hỗ trợ sinh viên quốc tế & Nhân văn (VNU-Hanoi)</span>
+    <a href="mailto:hoanganhkiet1504@gmail.com" class="font-semibold text-ussh-crimson hover:underline">
+      Liên hệ góp ý qua email: hoanganhkiet1504@gmail.com
+    </a>
+  </footer>
+
+  <!-- ==================== THANH ĐIỀU HƯỚNG DƯỚI ĐÁY MOBILE ==================== -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 px-2 py-1.5 flex items-center justify-around">
+    <button type="button" data-nav="home" onclick="switchSection('home')" class="nav-btn nav-item-active flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-bold text-stone-600">
+      <i data-lucide="layout-grid" class="w-4 h-4"></i>
+      <span>Tổng quan</span>
+    </button>
+    <button type="button" data-nav="phrasebook" onclick="switchSection('phrasebook')" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-bold text-stone-600">
+      <i data-lucide="message-square" class="w-4 h-4"></i>
+      <span>Tình huống</span>
+    </button>
+    <button type="button" data-nav="practice" onclick="switchSection('practice')" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-bold text-stone-600">
+      <i data-lucide="mic" class="w-4 h-4"></i>
+      <span>Thanh điệu</span>
+    </button>
+    <button type="button" data-nav="translator" onclick="switchSection('translator')" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-bold text-stone-600">
+      <i data-lucide="languages" class="w-4 h-4"></i>
+      <span>Dịch & Slide</span>
+    </button>
+    <button type="button" data-nav="community" onclick="switchSection('community')" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-bold text-stone-600">
+      <i data-lucide="coffee" class="w-4 h-4"></i>
+      <span>CF 15' & Hỏi</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL PHÓNG TO SHOW CARD ==================== -->
+  <div id="show-card-modal" class="hidden fixed inset-0 z-[75] bg-stone-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-10 text-center space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between text-xs font-bold text-stone-500">
+        <span id="sc-lang-label">🇻🇳 Tiếng Việt</span>
+        <button type="button" onclick="closeShowCard()" class="px-3 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800">Đóng ✕</button>
+      </div>
+      <div id="sc-main-text" class="font-display text-2xl sm:text-4xl font-bold text-ussh-crimson leading-snug py-4"></div>
+      <p id="sc-phonetic-text" class="text-sm text-stone-500 italic"></p>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button type="button" onclick="speakShowCard(1, this)" class="px-5 py-3 rounded-2xl bg-ussh-crimson text-white text-sm font-bold flex items-center gap-2">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+          <span>Phát âm rõ</span>
+        </button>
+        <button type="button" onclick="speakShowCard(0.75, this)" class="px-4 py-3 rounded-2xl border border-stone-300 text-stone-800 text-sm font-bold">
+          Đọc chậm 0.75x
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL HẸN CÀ PHÊ 15' & CHAT TRỰC TIẾP ==================== -->
+  <div id="connect-modal" class="hidden fixed inset-0 z-[75] bg-stone-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-stone-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <div>
+          <h3 id="conn-modal-partner" class="font-display font-bold text-lg text-stone-900">Hẹn Cà phê 15'</h3>
+          <p id="conn-modal-sub" class="text-xs text-stone-500"></p>
+        </div>
+        <button type="button" onclick="closeConnectModal()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 font-bold">✕</button>
+      </div>
+
+      <!-- Gợi ý chốt giờ, địa điểm & chia bill -->
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div>
+          <label class="font-bold text-stone-600 block mb-1">Địa điểm quanh trường</label>
+          <select id="conn-spot-select" onchange="updateIcebreakerByOptions()" class="w-full px-2.5 py-2 rounded-xl border border-stone-200 bg-[#FAF7F2] font-semibold">
+            <option value="Sân nhà E">Sân nhà E</option>
+            <option value="Thư viện USSH">Thư viện USSH</option>
+            <option value="Căng-tin khuôn viên">Căng-tin khuôn viên</option>
+            <option value="Ghế đá nhà G">Ghế đá nhà G</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-bold text-stone-600 block mb-1">Hình thức / Chia bill</label>
+          <select id="conn-bill-select" onchange="updateIcebreakerByOptions()" class="w-full px-2.5 py-2 rounded-xl border border-stone-200 bg-[#FAF7F2] font-semibold">
+            <option value="mỗi người tự trả phần mình (chia bill)">Chia bill (Campuchia)</option>
+            <option value="mình mời nước làm quen">Mình mời nước làm quen</option>
+            <option value="ngồi ghế đá nói chuyện 15 phút">Ngồi ghế đá 15 phút</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Chip gợi ý mở lời & từ chối khéo -->
+      <div class="space-y-1.5">
+        <span class="text-[11px] font-bold text-stone-500">Chạm để chọn nhanh lời nhắn:</span>
+        <div id="icebreaker-chips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Lịch sử tin nhắn 1-1 -->
+      <div id="coffee-chat-log" class="p-3 rounded-2xl bg-[#FAF7F2] border border-stone-200 space-y-2 max-h-44 overflow-y-auto text-xs"></div>
+
+      <form onsubmit="submitConnectRequest(event)" class="flex gap-2">
+        <input id="conn-message-input" type="text" required placeholder="Nhập lời nhắn rủ cà phê 15'..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-ussh-crimson" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-ussh-crimson text-white text-xs font-bold shrink-0">Gửi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== NÚT NỔI TRỢ LÝ AI ==================== -->
+  <button type="button" onclick="toggleAiChatbot()" class="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40 px-4 py-3 rounded-2xl bg-stone-900 hover:bg-ussh-crimson text-white text-xs font-bold shadow-lg flex items-center gap-2 transition-colors">
+    <i data-lucide="bot" class="w-4 h-4 text-amber-300"></i>
+    <span>Trợ lý Nhân văn</span>
+  </button>
+
+  <div id="ai-chatbot-window" class="hidden fixed bottom-32 lg:bottom-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-96 bg-white rounded-3xl border border-stone-200 shadow-2xl overflow-hidden flex flex-col">
+    <div class="bg-ussh-crimson text-white px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i data-lucide="bot" class="w-4 h-4 text-amber-200"></i>
+        <span class="font-bold text-xs sm:text-sm">Trợ lý Giao tiếp & Giảng đường</span>
+      </div>
+      <button type="button" onclick="toggleAiChatbot()" class="text-white/80 hover:text-white text-xs font-bold">✕</button>
+    </div>
+    <div id="ai-chat-messages" class="p-3.5 space-y-2.5 h-64 overflow-y-auto bg-[#FAF7F2] text-xs"></div>
+    <form onsubmit="sendAiChatMessage(event)" class="p-2.5 bg-white border-t border-stone-200 flex gap-2">
+      <input id="ai-chat-input" type="text" placeholder="Hỏi cách xin nói chậm, từ khóa slide..." class="flex-1 px-3 py-2 rounded-xl bg-[#FAF7F2] border border-stone-200 text-xs focus:outline-none" />
+      <button type="submit" class="px-3.5 py-2 rounded-xl bg-ussh-crimson text-white text-xs font-bold">Gửi</button>
+    </form>
+  </div>
+
+  <script>
+    // ==================== HỆ THỐNG GIỌNG ĐỌC ĐỒNG BỘ 5 NGÔN NGỮ (GIỮ NGUYÊN) ====================
+    const GEMINI_API_KEY = "";
+    const LANG_META = {
+      vi: { flag: '🇻🇳', label: 'Tiếng Việt', bcp47: 'vi-VN', voiceName: 'Orus' },
+      en: { flag: '🇬🇧', label: 'English', bcp47: 'en-US', voiceName: 'Charon' },
+      ko: { flag: '🇰🇷', label: '한국어', bcp47: 'ko-KR', voiceName: 'Orus' },
+      ja: { flag: '🇯🇵', label: '日本語', bcp47: 'ja-JP', voiceName: 'Charon' },
+      zh: { flag: '🇨🇳', label: '中文', bcp47: 'zh-CN', voiceName: 'Orus' }
+    };
+
+    let nativeLang = localStorage.getItem('ussh_native_lang') || 'vi';
+    let targetLang = localStorage.getItem('ussh_target_lang') || 'ko';
+    let unifiedSpeechRate = parseFloat(localStorage.getItem('ussh_speech_rate') || '1') || 1;
+    let activeAudioEl = null;
+    let activeUtteranceRef = null;
+    let speechSessionToken = 0;
+    const ttsVoiceCache = new Map();
+    const localWavAvailability = { vi: false, en: false, ko: false, ja: false, zh: false };
+
+    let stats = JSON.parse(localStorage.getItem('ussh_stats') || '{"listened":0,"mastered":0,"recorded":0}');
+    function saveStats() {
+      localStorage.setItem('ussh_stats', JSON.stringify(stats));
+      const l = document.getElementById('stat-listened');
+      const m = document.getElementById('stat-mastered');
+      const r = document.getElementById('stat-recorded');
+      if (l) l.textContent = stats.listened;
+      if (m) m.textContent = stats.mastered;
+      if (r) r.textContent = stats.recorded;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-container');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-2xl bg-stone-900 text-white text-xs font-bold shadow-lg transition-all';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2200);
+    }
+
+    async function probeLocalWavFilesOnce() {
+      for (const code of ['vi', 'en', 'ko', 'ja', 'zh']) {
+        try {
+          const res = await fetch(`./${code}.wav`, { method: 'HEAD' });
+          localWavAvailability[code] = res.ok;
+        } catch (_) {
+          localWavAvailability[code] = false;
+        }
+      }
+    }
+
+    function pickBestMaleVoice(langCode) {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const bcp = (LANG_META[langCode]?.bcp47 || 'vi-VN').toLowerCase();
+      const prefix = bcp.split('-')[0];
+      const matching = voices.filter(v => (v.lang || '').toLowerCase().startsWith(prefix));
+      if (!matching.length) return null;
+      const maleKeywords = ['nam', 'minh', 'an', 'david', 'daniel', 'christopher', 'alex', 'hyun', 'injoon', 'keita', 'ichiro', 'yunxi', 'yunjian', 'male'];
+      const maleMatch = matching.find(v => maleKeywords.some(k => v.name.toLowerCase().includes(k)));
+      return maleMatch || matching[0];
+    }
+
+    function setUnifiedSpeechRate(rate) {
+      unifiedSpeechRate = rate;
+      localStorage.setItem('ussh_speech_rate', String(rate));
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        const r = parseFloat(btn.dataset.rate);
+        if (Math.abs(r - rate) < 0.01) {
+          btn.classList.add('bg-ussh-crimson', 'text-white');
+          btn.classList.remove('text-stone-600');
+        } else {
+          btn.classList.remove('bg-ussh-crimson', 'text-white');
+          btn.classList.add('text-stone-600');
+        }
+      });
+    }
+
+    function stopAllSpeech() {
+      speechSessionToken++;
+      if (activeAudioEl) {
+        try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch (_) {}
+        activeAudioEl = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+    }
+
+    function speakSingleBrowserVoice(text, langCode, btnEl, sessionId, overrideRate = null) {
+      if (!('speechSynthesis' in window)) return;
+      const cleanText = String(text || '').trim();
+      if (!cleanText) return;
+
+      setTimeout(() => {
+        if (sessionId !== speechSessionToken) return;
+        try {
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          utter.lang = LANG_META[langCode]?.bcp47 || 'vi-VN';
+          const chosenVoice = pickBestMaleVoice(langCode);
+          if (chosenVoice) utter.voice = chosenVoice;
+          utter.rate = overrideRate || unifiedSpeechRate || 1;
+          utter.pitch = 0.92;
+          activeUtteranceRef = utter;
+
+          if (btnEl) btnEl.classList.add('speaking-pulse');
+          utter.onend = () => {
+            if (btnEl) btnEl.classList.remove('speaking-pulse');
+            activeUtteranceRef = null;
+          };
+          utter.onerror = () => {
+            if (btnEl) btnEl.classList.remove('speaking-pulse');
+            activeUtteranceRef = null;
+          };
+          window.speechSynthesis.speak(utter);
+        } catch (_) {
+          if (btnEl) btnEl.classList.remove('speaking-pulse');
+        }
+      }, 60);
+    }
+
+    function playUnifiedAudioUrl(url, btnEl, sessionId, overrideRate = null) {
+      const audio = new Audio(url);
+      audio.playbackRate = overrideRate || unifiedSpeechRate || 1;
+      activeAudioEl = audio;
+      if (btnEl) btnEl.classList.add('speaking-pulse');
+      audio.onended = () => {
+        if (btnEl) btnEl.classList.remove('speaking-pulse');
+        activeAudioEl = null;
+      };
+      audio.onerror = () => {
+        if (btnEl) btnEl.classList.remove('speaking-pulse');
+        activeAudioEl = null;
+      };
+      audio.play().catch(() => {
+        if (btnEl) btnEl.classList.remove('speaking-pulse');
+      });
+    }
+
+    function speakUnifiedVoice(text, langCode = 'vi', btnEl = null, overrideRate = null) {
+      stopAllSpeech();
+      const sessionId = speechSessionToken;
+      stats.listened++;
+      saveStats();
+
+      const cacheKey = `${langCode}::${text}`;
+      if (ttsVoiceCache.has(cacheKey)) {
+        playUnifiedAudioUrl(ttsVoiceCache.get(cacheKey), btnEl, sessionId, overrideRate);
+        return;
+      }
+      speakSingleBrowserVoice(text, langCode, btnEl, sessionId, overrideRate);
+    }
+
+    // ==================== MÀN HÌNH CHÀO MỞ ĐẦU ====================
+    const SPLASH_GREETINGS = [
+      { code: 'vi', flag: '🇻🇳 Tiếng Việt', word: 'Xin chào bạn!', sub: 'Hãy hít thở thật chậm, nói rõ ràng — mỗi ngày chúng ta học thêm một chút nhé.' },
+      { code: 'en', flag: '🇬🇧 English', word: 'Welcome to USSH!', sub: 'Take a slow breath and speak clearly — we are learning a little more every day.' },
+      { code: 'ko', flag: '🇰🇷 한국어', word: '안녕하세요!', sub: '천천히 숨을 쉬고 또렷하게 말해 보세요. 매일 조금씩 더 배우고 있어요.' },
+      { code: 'ja', flag: '🇯🇵 日本語', word: 'こんにちは！', sub: 'ゆっくり息を吸って、はっきり話しましょう。毎日少しずつ上達しています。' },
+      { code: 'zh', flag: '🇨🇳 中文', word: '你好，欢迎来到人文大学！', sub: '请慢慢吸一口气，清楚从容地说——我们每天都在进步一点点。' }
+    ];
+    let splashIndex = 0;
+    let splashTimer = null;
+
+    function renderSplashLangPills() {
+      const box = document.getElementById('splash-lang-pills');
+      if (!box) return;
+      box.innerHTML = Object.entries(LANG_META).map(([code, m]) => `
+        <button type="button" onclick="selectNativeFromSplash('${code}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${nativeLang === code ? 'bg-ussh-crimson text-white border-ussh-crimson shadow-xs' : 'bg-white text-stone-700 border-stone-200 hover:border-ussh-crimson'}">
+          ${m.flag} ${m.label}
+        </button>
+      `).join('');
+    }
+
+    function selectNativeFromSplash(code) {
+      changeNativeLanguage(code);
+      renderSplashLangPills();
+    }
+
+    function selectSplashGreeting(idx) {
+      splashIndex = idx % SPLASH_GREETINGS.length;
+      const g = SPLASH_GREETINGS[splashIndex];
+      const f = document.getElementById('splash-flag-lang');
+      const w = document.getElementById('splash-greeting-word');
+      const s = document.getElementById('splash-greeting-sub');
+      if (f) f.textContent = g.flag;
+      if (w) w.textContent = g.word;
+      if (s) s.textContent = g.sub;
+    }
+
+    function startSplashGreetingCycle() {
+      renderSplashLangPills();
+      if (splashTimer) clearInterval(splashTimer);
+      splashTimer = setInterval(() => {
+        selectSplashGreeting((splashIndex + 1) % SPLASH_GREETINGS.length);
+      }, 2400);
+    }
+
+    function previewSplashVoice(btn) {
+      const g = SPLASH_GREETINGS[splashIndex];
+      if (localWavAvailability[g.code]) {
+        stopAllSpeech();
+        playUnifiedAudioUrl(`./${g.code}.wav`, btn, speechSessionToken);
+        return;
+      }
+      speakUnifiedVoice(`${g.word} ${g.sub}`, g.code, btn);
+    }
+
+    function dismissWelcomeSplash() {
+      if (splashTimer) { clearInterval(splashTimer); splashTimer = null; }
+      const splash = document.getElementById('welcome-splash');
+      if (splash) splash.classList.add('hidden');
+    }
+
+    function openWelcomeSplashAgain() {
+      const splash = document.getElementById('welcome-splash');
+      if (splash) {
+        splash.classList.remove('hidden');
+        startSplashGreetingCycle();
+      }
+    }
+
+    // ==================== DỮ LIỆU TÌNH HUỐNG, THANH ĐIỆU, TỪ VỰNG & CỘNG ĐỒNG ====================
+    const PHRASES_DB = [
+      {
+        id: 'p1', category: 'lecture',
+        situation: { vi: 'Giảng viên giảng nhanh hoặc kể chuyện mở rộng: xin tóm tắt lại ý chính', en: 'Lecturer speaking fast: asking for a quick summary of the main point', ko: '강의 속도가 빠를 때 핵심 요점 정리 부탁하기', ja: '講義が速いとき：要点をまとめてもらう', zh: '老师讲课语速较快时：请老师帮忙总结一下核心要点' },
+        tip: { vi: 'Thêm "ạ" ở cuối và nói rõ mình là sinh viên quốc tế giúp giảng viên tự động nói chậm lại.', en: 'Ending with "ạ" and mentioning you are an international student helps lecturers slow down.', ko: '끝에 "ạ"를 붙이고 유학생임을 밝히면 교수님이 속도를 조절해 주십니다.', ja: '語尾に「ạ」をつけて留学生と伝えると先生がゆっくり話してくれます。', zh: '句尾加上“ạ”并说明自己是留学生，老师通常会放慢语速。' },
+        utterances: {
+          vi: { text: 'Thưa thầy/cô, em là sinh viên quốc tế nên đoạn vừa rồi em chưa nghe kịp. Thầy/cô tóm tắt lại ý chính giúp em được không ạ?', phonetic: 'Thưa thầy/cô, em là sinh viên quốc tế nên đoạn vừa rồi em chưa nghe kịp...' },
+          en: { text: 'Excuse me Professor, as an international student I missed that part. Could you briefly summarize the main point?', phonetic: '/ɪkˈskjuːz miː prəˈfesər, kʊd juː ˈbriːfli ˈsʌməraɪz.../' },
+          ko: { text: '교수님, 제가 외국인 유학생이라 방금 부분을 놓쳤습니다. 핵심 요점만 다시 정리해 주실 수 있을까요?', phonetic: 'Gyosunim, haeksim yojeomman dasi jeongnihae jusil su isseulkkayo?' },
+          ja: { text: '先生、留学生なので今の部分を聞き逃してしまいました。要点をもう一度まとめていただけますか。', phonetic: 'Sensei, yōten o mō ichido matomete itadakemasu ka.' },
+          zh: { text: '老师，我是留学生，刚才那段没听清楚，请问可以帮我总结一下核心要点吗？', phonetic: 'Lǎoshī, wǒ shì liúxuéshēng, qǐngwèn kěyǐ bāng wǒ zǒngjié yīxià héxīn yàodiǎn ma?' }
+        }
+      },
+      {
+        id: 'p2', category: 'speaking',
+        situation: { vi: 'Giơ tay phát biểu trên giảng đường lớn: xin phép nói chậm một chút', en: 'Speaking up in a big lecture hall: asking to speak slowly', ko: '대강의실 발표: 조금 천천히 말할 수 있도록 양해 구하기', ja: '大教室での発言：少しゆっくり話すことを伝える', zh: '在大教室举手发言：先说明自己会慢慢表达' },
+        tip: { vi: 'Nói trước câu này giúp giảm hẳn cảm giác ngại ngùng trước lớp đông.', en: 'Saying this upfront takes away the pressure of speaking in a large class.', ko: '먼저 양해를 구하면 긴장이 훨씬 줄어듭니다.', ja: '最初に伝えることで大教室での緊張が和らぎます。', zh: '先礼貌说明能大大减轻在多人课堂发言的压力。' },
+        utterances: {
+          vi: { text: 'Thưa thầy/cô và cả lớp, tiếng Việt của em còn hạn chế nên em xin phép nói chậm một chút ạ.', phonetic: 'Thưa thầy/cô và cả lớp, em xin phép nói chậm một chút ạ.' },
+          en: { text: 'Professor and everyone, my Vietnamese is still developing, so please let me speak a little slowly.', phonetic: '/pliːz let miː spiːk ə ˈlɪtl ˈsloʊli/' },
+          ko: { text: '교수님과 학우 여러분, 베트남어가 아직 서툴러서 조금 천천히 말씀드리겠습니다.', phonetic: 'Gyosunimgwa hagu yeoreobun, jogeum cheoncheonhi malsseumdeurigetseumnida.' },
+          ja: { text: '先生と皆さん、ベトナム語にまだ慣れていないので少しゆっくり話させてください。', phonetic: 'Sensei to minasan, sukoshi yukkuri hanasasete kudasai.' },
+          zh: { text: '老师和同学们好，我的越南语还在学习中，请允许我说慢一点。', phonetic: 'Lǎoshī hé tóngxuémen hǎo, qǐng yǔnxǔ wǒ shuō màn yīdiǎn.' }
+        }
+      },
+      {
+        id: 'p3', category: 'group',
+        situation: { vi: 'Thảo luận nhóm sôi nổi: nhờ bạn giải thích tiếng lóng bằng từ dễ hiểu', en: 'Group discussion with slang: asking teammates to rephrase plainly', ko: '조별 토론 중 줄임말·신조어 설명 부탁하기', ja: 'グループ討論でスラングが出たとき：分かりやすく言い換えてもらう', zh: '小组讨论遇到流行语时：请同学用简单的话解释' },
+        tip: { vi: 'Xưng "mình – mọi người" khi họp nhóm vừa tự nhiên vừa không lo nhầm vai vế.', en: 'Using "mình – mọi người" in group work is friendly and avoids age-title stress.', ko: '조별 과제에서는 "mình – mọi người"가 가장 자연스럽습니다.', ja: 'グループ作業では「mình – mọi người」を使うのが自然です。', zh: '小组讨论用“mình – mọi người”最亲切自然。' },
+        utterances: {
+          vi: { text: 'Khoan đã mọi người ơi, từ này là tiếng lóng phải không? Giải thích giúp mình bằng tiếng Việt dễ hiểu với!', phonetic: 'Từ này là tiếng lóng phải không? Giải thích giúp mình với!' },
+          en: { text: 'Hold on guys, is that student slang? Could someone explain it in simple Vietnamese for me?', phonetic: '/ɪz ðæt ˈstuːdnt slæŋ?/' },
+          ko: { text: '잠깐만요 여러분, 방금 그 말은 신조어인가요? 쉬운 말로 알려주세요!', phonetic: 'Jamkkanmanyo, swiun mallo allyeojuseyo!' },
+          ja: { text: 'ちょっと待って、今の言葉はスラングかな？分かりやすい言葉で教えてもらえる？', phonetic: 'Chotto matte, wakariyasui kotoba de oshiete moraeru?' },
+          zh: { text: '等一下大家，刚才那个词是网络流行语吗？用简单的话给我解释一下吧！', phonetic: 'Děng yīxià dàjiā, yòng jiǎndān de huà gěi wǒ jiěshì yīxià ba!' }
+        }
+      },
+      {
+        id: 'p4', category: 'daily',
+        situation: { vi: 'Mua đồ ăn / đồ dùng quanh trường: hỏi giá và nhờ nói rõ số tiền', en: 'Buying food or daily items near campus: asking the price clearly', ko: '학교 근처 상점·식당에서 가격 묻고 천천히 말해달라고 부탁하기', ja: '大学周辺での買い物・食事：値段を聞いてゆっくり言ってもらう', zh: '在学校周边买东西或点餐：问价并请对方慢点说清金额' },
+        tip: { vi: 'Tiếng Việt hay nói tắt "k" cho nghìn đồng (VD: 35k = 35.000đ).', en: 'Prices often use "k" for thousand (e.g., 35k = 35,000 VND).', ko: '천 단위를 "k"로 줄여 말하니 숫자를 다시 확인하면 안전합니다.', ja: '千の位を「k」と略すので数字を再確認すると安心です。', zh: '日常习惯把“千”简说成“k”（如35k即35,000盾）。' },
+        utterances: {
+          vi: { text: 'Anh/chị ơi, cái này bao nhiêu tiền ạ? Em là sinh viên nước ngoài nên anh/chị nói chậm giúp em với ạ.', phonetic: 'Anh/chị ơi, cái này bao nhiêu tiền ạ?' },
+          en: { text: 'Excuse me, how much is this? I’m an international student, could you please say the price slowly?', phonetic: '/haʊ mʌtʃ ɪz ðɪs?/' },
+          ko: { text: '저기요, 이거 얼마예요? 제가 외국인 유학생이라서 가격을 천천히 말씀해 주시겠어요?', phonetic: 'Jeogiyo, igeo eolmayeyo?' },
+          ja: { text: 'すみません、これはいくらですか？留学生なので金額をゆっくり言っていただけますか？', phonetic: 'Sumimasen, kore wa ikura desu ka?' },
+          zh: { text: '你好，请问这个多少钱？我是留学生，麻烦您慢一点说价格可以吗？', phonetic: 'Nǐ hǎo, qǐngwèn zhège duōshao qián?' }
+        }
+      },
+      {
+        id: 'p5', category: 'daily',
+        situation: { vi: 'Hỏi trạm xe buýt hoặc nhờ giải thích thông báo ở ký túc xá / văn phòng khoa', en: 'Asking for bus stops or understanding dormitory / office notices', ko: '버스 정류장 묻기 또는 기숙사·학과 공지사항 내용 확인하기', ja: 'バス停を聞く・寮や掲示板のお知らせ内容を確認する', zh: '找公交站，或请人帮忙解释宿舍/学院通知内容' },
+        tip: { vi: 'Chỉ vào dòng quan trọng trên tờ thông báo và hỏi "Ý chính của thông báo này là gì ạ?".', en: 'Point to the key line on the notice and ask for the main takeaway.', ko: '공지문의 핵심 줄을 가리키며 요점을 물어보면 친절히 알려줍니다.', ja: '該当箇所を指して要点を聞くと親切に教えてくれます。', zh: '指着通知关键行问“这条通知的主要意思是什么”最省力。' },
+        utterances: {
+          vi: { text: 'Bạn ơi, cho mình hỏi trạm xe buýt đi hướng này ở đâu và thông báo này nghĩa là gì vậy?', phonetic: 'Cho mình hỏi trạm xe buýt ở đâu và thông báo này nghĩa là gì vậy?' },
+          en: { text: 'Excuse me, could you tell me where the bus stop is, and what this campus notice means?', phonetic: '/wer ðə bʌs stɒp ɪz?/' },
+          ko: { text: '저기요, 버스 정류장이 어디인지, 그리고 이 공지사항이 무슨 뜻인지 알려주실 수 있나요?', phonetic: 'Beoseu jeongnyujangi eodiinji allyeojusil su innayo?' },
+          ja: { text: 'すみません、バス停はどこですか？それと、このお知らせはどういう意味ですか？', phonetic: 'Basutei wa doko desu ka?' },
+          zh: { text: '同学你好，请问公交站在哪里？还有这张通知具体是什么意思呀？', phonetic: 'Tóngxué nǐ hǎo, qǐngwèn gōngjiāozhàn zài nǎlǐ?' }
+        }
+      }
+    ];
+
+    const SIX_TONE_GROUPS = {
+      ma: [
+        { word: 'ma', tone: 'Thanh ngang (1)', desc: 'Cao đều, không dấu (giống thanh 1 tiếng Trung)' },
+        { word: 'mà', tone: 'Thanh huyền (2)', desc: 'Thấp, trầm xuống nhẹ nhàng' },
+        { word: 'má', tone: 'Thanh sắc (3)', desc: 'Đi lên cao và dứt khoát' },
+        { word: 'mả', tone: 'Thanh hỏi (4)', desc: 'Hạ thấp rồi uốn nhẹ lên cuối' },
+        { word: 'mã', tone: 'Thanh ngã (5)', desc: 'Lên cao và ngắt nhẹ ở thanh quản' },
+        { word: 'mạ', tone: 'Thanh nặng (6)', desc: 'Rơi thấp, ngắn và dứt điểm' }
+      ],
+      ba: [
+        { word: 'ba', tone: 'Thanh ngang (1)', desc: 'Cao đều, nhẹ nhàng (số 3 / bố)' },
+        { word: 'bà', tone: 'Thanh huyền (2)', desc: 'Trầm thấp, êm (bà nội/ngoại)' },
+        { word: 'bá', tone: 'Thanh sắc (3)', desc: 'Vút cao rõ ràng' },
+        { word: 'bả', tone: 'Thanh hỏi (4)', desc: 'Trầm xuống rồi cong nhẹ lên' },
+        { word: 'bã', tone: 'Thanh ngã (5)', desc: 'Cao và có độ ngắt thanh nhẹ' },
+        { word: 'bạ', tone: 'Thanh nặng (6)', desc: 'Thấp, gọn và chắc' }
+      ],
+      la: [
+        { word: 'la', tone: 'Thanh ngang (1)', desc: 'Cao đều, giữ thẳng hơi' },
+        { word: 'là', tone: 'Thanh huyền (2)', desc: 'Hạ giọng trầm đều' },
+        { word: 'lá', tone: 'Thanh sắc (3)', desc: 'Đẩy cao giọng ở cuối' },
+        { word: 'lả', tone: 'Thanh hỏi (4)', desc: 'Xuống thấp rồi nảy nhẹ' },
+        { word: 'lã', tone: 'Thanh ngã (5)', desc: 'Lên cao kèm ngắt nhẹ' },
+        { word: 'lạ', tone: 'Thanh nặng (6)', desc: 'Rơi xuống thấp và ngắt gọn' }
+      ]
+    };
+
+    const REGIONAL_DIALECTS_DB = [
+      { meaning: 'Không sao đâu (trấn an bạn bè)', north: 'Không sao đâu', south: 'Hông sao đâu / Không có gì đâu', note: 'Người miền Nam thường đọc "không" thành "hông" rất thân mật.' },
+      { meaning: 'Thế à? / Vậy à? (ngạc nhiên nhẹ)', north: 'Thế à? / Vậy à?', south: 'Vậy hả? / Thiệt hả?', note: 'Giọng miền Trung và miền Nam thường dùng "hả" cuối câu hỏi.' },
+      { meaning: 'Một chút xíu (xin nói chậm một chút)', north: 'Một chút / Một tí', south: 'Một xíu', note: 'Dùng "một xíu" ở cả 3 miền đều nghe tự nhiên, dễ thương.' },
+      { meaning: 'Bát cơm / Cái thìa (đi ăn căng-tin)', north: 'Bát cơm, cái thìa', south: 'Chén cơm, cái muỗng', note: 'Phân biệt từ vựng ăn uống giúp bạn gọi đồ không bỡ ngỡ.' }
+    ];
+
+    const GLOSSARY_DB = [
+      { id: 'g1', term: 'Tiểu luận', cat: 'academic', meaning: { vi: 'Bài viết nghiên cứu ngắn/vừa theo môn học.', en: 'Course research essay.', ko: '과목 리포트/에세이.', ja: '授業のレポート・小論文。', zh: '课程论文/习作。' }, example: 'Tuần sau nộp tiểu luận giữa kỳ.' },
+      { id: 'g2', term: 'Điền dã', cat: 'major', meaning: { vi: 'Đi thực tế, quan sát, phỏng vấn ngoài thực địa ngành KHXH&NV.', en: 'Fieldwork & field interviews.', ko: '현지 조사(필드워크).', ja: 'フィールドワーク・実地調査。', zh: '田野调查/实地调研。' }, example: 'Cuối tháng nhóm đi điền dã.' },
+      { id: 'g3', term: 'Phản biện', cat: 'major', meaning: { vi: 'Nhận xét, đặt câu hỏi đánh giá lập luận của bài báo cáo.', en: 'Peer/panel critique & Q&A.', ko: '비평·심사 질의.', ja: '講評・質疑応答。', zh: '评议/答辩质疑。' }, example: 'Chuẩn bị kỹ phần phản biện nhé.' },
+      { id: 'g4', term: 'Chạy deadline', cat: 'slang', meaning: { vi: 'Làm gấp rút bài tập/slide cho kịp hạn nộp.', en: 'Rushing to finish before a deadline.', ko: '마감 맞추려 바쁘게 작업하기.', ja: '締切に追われて作業すること。', zh: '赶截止日期/赶工。' }, example: 'Tối nay cả nhóm chạy deadline slide.' },
+      { id: 'g5', term: 'Chốt đơn / Chốt kèo', cat: 'slang', meaning: { vi: 'Đồng ý dứt khoát một phương án hoặc lịch hẹn.', en: 'Finalizing a plan or meetup.', ko: '계획이나 약속을 최종 확정하다.', ja: '予定や案を最終決定すること。', zh: '拍板决定、敲定方案。' }, example: 'Vậy 15h chiều nay chốt kèo ở thư viện nha!' },
+      { id: 'g6', term: 'Quay xe', cat: 'slang', meaning: { vi: 'Đổi ý hoặc thay đổi hướng làm bài vào phút chót.', en: 'Suddenly changing one’s mind or direction.', ko: '갑자기 의견이나 방향을 바꾸다.', ja: '急に意見や方針を変えること。', zh: '临时改主意、突然调转方向。' }, example: 'Thầy góp ý xong cả nhóm quyết định quay xe đổi đề tài.' },
+      { id: 'g7', term: 'Vỡ trận / Xỉu ngang', cat: 'slang', meaning: { vi: 'Nói vui khi bài tập quá nhiều hoặc tình huống bất ngờ.', en: 'Humorous exaggeration for feeling overwhelmed.', ko: '과제가 너무 많을 때 쓰는 유머 표현.', ja: '課題が多すぎるときのユーモア表現。', zh: '形容任务太多快撑不住的幽默说法。' }, example: 'Tuần này 3 môn nộp bài cùng lúc, vỡ trận luôn!' },
+      { id: 'g8', term: 'Gánh team', cat: 'slang', meaning: { vi: 'Đảm nhận phần khối lượng việc lớn để cả nhóm hoàn thành.', en: 'Carrying most of the group workload.', ko: '팀 과제를 도맡아 이끌기.', ja: 'グループの作業を多く担うこと。', zh: '挑起小组大部分工作。' }, example: 'Cảm ơn bạn đã gánh team phần tổng hợp.' },
+      { id: 'g9', term: 'Tín chỉ', cat: 'academic', meaning: { vi: 'Đơn vị tính khối lượng học tập mỗi môn ở đại học.', en: 'Academic credit unit.', ko: '학점 단위.', ja: '単位。', zh: '学分。' }, example: 'Môn này 3 tín chỉ.' }
+    ];
+
+    const CULTURE_DB = [
+      {
+        badge: 'Giao tiếp hằng ngày',
+        phrase: '“Ăn cơm chưa?”',
+        situation: 'Bạn bè hoặc cô chú bán hàng hỏi bạn câu này lúc gặp mặt.',
+        vnIntent: 'Đây là câu chào hỏi quan tâm ấm áp kiểu Việt Nam, tương đương “Dạo này khỏe không?”, không nhất thiết là lời mời đi ăn.',
+        intlConfusion: 'Nhiều bạn quốc tế tưởng người hỏi đang rủ đi ăn trưa ngay lúc đó.',
+        tip: 'Chỉ cần cười tươi đáp: “Dạ em ăn rồi ạ, còn anh/chị thì sao ạ?” là rất tự nhiên.'
+      },
+      {
+        badge: 'Thảo luận nhóm',
+        phrase: '“Để mình xem lại đã / Cũng được”',
+        situation: 'Khi bạn đề xuất một ý tưởng trong nhóm và nhận được câu trả lời này.',
+        vnIntent: 'Thường là cách nói giảm nói tránh lịch sự khi bạn nhóm còn băn khoăn hoặc muốn cân nhắc thêm phương án khác.',
+        intlConfusion: 'Dễ hiểu nhầm là cả nhóm đã đồng ý 100% và có thể bắt tay làm luôn.',
+        tip: 'Nên hỏi thêm nhẹ nhàng: “Mình chốt ý này luôn hay mọi người muốn chỉnh chỗ nào không?”'
+      },
+      {
+        badge: 'Xưng hô trên lớp',
+        phrase: '“Mình – Mọi người / Bạn”',
+        situation: 'Khi nói chuyện với sinh viên cùng khóa hoặc trong nhóm học tập.',
+        vnIntent: 'Giúp xóa khoảng cách tuổi tác mà vẫn giữ sự thân thiện, tôn trọng lẫn nhau.',
+        intlConfusion: 'Nhiều bạn quốc tế lo lắng gọi sai “anh/chị/em” nên ngại mở lời.',
+        tip: 'Cứ dùng “mình – bạn” hoặc “mình – mọi người” là an toàn và dễ thương nhất.'
+      },
+      {
+        badge: 'Giảng đường Nhân văn',
+        phrase: 'Câu đùa & Chuyện kể của giảng viên',
+        situation: 'Giảng viên kể chuyện vui minh họa bài giảng và cả lớp cười ồ lên.',
+        vnIntent: 'Thầy cô dùng lối ví von đời thường để bài lý thuyết khô khan trở nên sinh động hơn.',
+        intlConfusion: 'Sinh viên quốc tế nghe kịp từ vựng nhưng bị “độ trễ” nên chưa bắt được điểm gây cười.',
+        tip: 'Đừng ngại hỏi bạn ngồi cạnh hoặc đăng ẩn danh vào mục “Giải mã câu đùa trên lớp” nhé!'
+      }
+    ];
+
+    const BUDDIES_DB = [
+      { id: 'b0', name: 'Thảo Nguyên', avatar: 'TN', purpose: 'newcomer', role: 'K66 • Việt Nam học (Tình nguyện viên)', native: 'vi', learning: ['zh', 'ko', 'en'], quickSpot: 'Sân nhà E', freeSlot: '15p đầu giờ • Đồng hành bạn mới', intro: 'Mới sang chưa rành đường đi, căng-tin hay cách đăng ký môn học thì nhắn mình ngồi cùng 15 phút làm quen nhé!' },
+      { id: 'b1', name: 'Minh Anh', avatar: 'MA', purpose: 'study', role: 'K67 • Xã hội học', native: 'vi', learning: ['en', 'ko'], quickSpot: 'Thư viện USSH', freeSlot: '15p cuối tiết • Chia bill', intro: 'Rảnh 15 phút sau giờ học để cùng tóm tắt từ khóa slide hoặc giải đáp bài giảng nhanh.' },
+      { id: 'b2', name: 'Jisoo', avatar: 'JS', purpose: 'exchange', role: 'Sinh viên trao đổi • Văn học', native: 'ko', learning: ['vi', 'en'], quickSpot: 'Căng-tin khuôn viên', freeSlot: 'Chiều nay 15p • Chia bill', intro: 'Muốn làm quen và luyện tiếng Việt giao tiếp đời sống chậm rãi, hỗ trợ tiếng Hàn cho bạn.' },
+      { id: 'b3', name: 'Kenji', avatar: 'KJ', purpose: 'exchange', role: 'Sinh viên trao đổi • Lịch sử', native: 'ja', learning: ['vi', 'en'], quickSpot: 'Ghế đá nhà G', freeSlot: 'Giữa giờ 15p • Ngồi ghế đá', intro: 'Thích giao lưu văn hóa đời sống quanh trường và luyện nghe nói từng bước.' }
+    ];
+
+    const CONTEXT_TRANSLATION_BANK = [
+      {
+        keys: ['ăn cơm chưa', 'an com chua'],
+        outputs: {
+          vi: 'Câu chào hỏi quan tâm tự nhiên hằng ngày (tương đương "Bạn khỏe không?").',
+          en: 'Have you eaten yet? (Used as a warm everyday "How are you?" greeting in Vietnamese)',
+          ko: '밥 먹었어요? (베트남식 다정한 일상 안부 인사)',
+          ja: 'ご飯食べた？（ベトナムの親しみのある日常の挨拶）',
+          zh: '吃饭了吗？（越南日常亲切问候语，相当于“最近好吗？”）'
+        },
+        nuance: '⚠️ Lưu ý sắc thái: Không dịch nghĩa đen thành lời mời đi ăn ngay. Bạn chỉ cần cười đáp "Dạ em ăn rồi ạ!" là rất tự nhiên.',
+        tiers: [
+          { label: 'Thân mật bạn bè', text: 'Mình ăn rồi, còn bạn thì sao?' },
+          { label: 'Lịch sự với anh/chị/cô chú', text: 'Dạ em ăn rồi ạ, em cảm ơn anh/chị!' },
+          { label: 'Hỏi lại quan tâm', text: 'Chưa đâu, lát nữa đi ăn cùng không?' }
+        ]
+      },
+      {
+        keys: ['bao nhiêu tiền', 'bao nhieu tien'],
+        outputs: {
+          vi: 'Hỏi giá khi mua đồ ăn hoặc đồ dùng quanh trường.',
+          en: 'Excuse me, how much is this, please?',
+          ko: '저기요, 이거 얼마예요?',
+          ja: 'すみません、これはいくらですか？',
+          zh: '你好，请问这个多少钱？'
+        },
+        nuance: '💡 Mẹo mua sắm: Người bán hay nói tắt "k" cho nghìn đồng (VD: 30k = 30.000đ).',
+        tiers: [
+          { label: 'Lịch sự chuẩn mực', text: 'Anh/chị ơi, cái này bao nhiêu tiền ạ?' },
+          { label: 'Xin nói chậm số tiền', text: 'Dạ bao nhiêu tiền ạ? Anh/chị nói chậm giúp em với ạ.' },
+          { label: 'Hỏi tổng hóa đơn', text: 'Tất cả của em hết bao nhiêu tiền ạ?' }
+        ]
+      },
+      {
+        keys: ['để mình xem lại', 'de minh xem lai'],
+        outputs: {
+          vi: 'Cách từ chối khéo hoặc xin thêm thời gian cân nhắc trong nhóm.',
+          en: 'Let me think it over / I’ll get back to you on that (polite indirect hesitation)',
+          ko: '조금 더 생각해 볼게요 (부드럽게 보류하거나 거절하는 표현)',
+          ja: 'ちょっと考えてみますね（角を立てずに保留・お断りする表現）',
+          zh: '我再考虑一下吧（小组讨论中委婉保留意见或婉拒的表达）'
+        },
+        nuance: '⚠️ Tránh hiểu nhầm: Câu này thường không có nghĩa là "đồng ý làm ngay", mà là đang lưỡng lự.',
+        tiers: [
+          { label: 'Hỏi xác nhận nhẹ', text: 'Ý này ổn chưa hay mình bàn thêm phương án khác nhé?' },
+          { label: 'Từ chối khéo khi bận', text: 'Hôm nay mình hơi bận một chút, để dịp khác mình tham gia nha!' },
+          { label: 'Xin thêm thời gian', text: 'Cho mình xem lại tài liệu tối nay rồi sáng mai mình nhắn nhóm nhé.' }
+        ]
+      }
+    ];
+
+    // ==================== TRẠNG THÁI & KHỞI TẠO ====================
+    let currentPhraseCat = 'all';
+    let currentGlossaryCat = 'all';
+    let practiceIdx = 0;
+    let flashcardIdx = 0;
+    let flashcardFlipped = false;
+    let showCardData = { text: '', phonetic: '', lang: 'vi' };
+    let selectedBuddy = null;
+    let coffeeThreads = JSON.parse(localStorage.getItem('ussh_coffee_threads') || '{}');
+    let myCoffeePosts = JSON.parse(localStorage.getItem('ussh_my_coffee_posts') || '[]');
+    let askPosts = JSON.parse(localStorage.getItem('ussh_ask_posts') || 'null') || [
+      { id: 'a1', type: 'slang_joke', author: 'Sinh viên ẩn danh 🎭', course: 'Lịch sử văn minh thế giới', content: 'Hôm nay thầy nói đùa "Học xong môn này là thành nhà du hành thời gian" rồi cả lớp cười ồ lên — câu này mang ý vui như thế nào vậy mọi người?', replies: ['Thầy đùa vui rằng môn học giúp mình hiểu chuyện từ hàng nghìn năm trước như đang du hành thời gian vậy đó bạn!'] },
+      { id: 'a2', type: 'decode', author: 'Minh Khôi', course: 'Nhân học đại cương', content: 'Khi thầy nói "làm rõ luận điểm cốt lõi" thì mình nên tập trung vào đoạn nào của bài?', replies: ['Tập trung vào ý chính và dẫn chứng trực tiếp gắn với câu hỏi nghiên cứu nhé.'] }
+    ];
+
+    function switchSection(sec) {
+      ['home', 'phrasebook', 'practice', 'translator', 'culture', 'community'].forEach(id => {
+        const el = document.getElementById(`section-${id}`);
+        if (el) el.classList.toggle('hidden', id !== sec);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === sec;
+        btn.classList.toggle('nav-item-active', active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function changeNativeLanguage(code) {
+      nativeLang = code;
+      localStorage.setItem('ussh_native_lang', code);
+      const sel = document.getElementById('header-native-lang');
+      if (sel) sel.value = code;
+      renderPhrases();
+      renderGlossary();
+      renderFlashcard();
+    }
+
+    function changeTargetLanguage(code) {
+      targetLang = code;
+      localStorage.setItem('ussh_target_lang', code);
+      const sel = document.getElementById('header-target-lang');
+      if (sel) sel.value = code;
+      renderPhrases();
+    }
+
+    function handleHomeSearch() {
+      const q = (document.getElementById('home-search-input')?.value || '').trim();
+      if (!q) {
+        switchSection('phrasebook');
+        return;
+      }
+      const pInput = document.getElementById('phrase-filter-input');
+      if (pInput) pInput.value = q;
+      switchSection('phrasebook');
+      renderPhrases();
+    }
+
+    // ==================== RENDER TÌNH HUỐNG ====================
+    function filterPhraseCategory(cat) {
+      currentPhraseCat = cat;
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'cat-tab px-3.5 py-1.5 rounded-full bg-ussh-crimson text-white text-xs font-bold'
+          : 'cat-tab px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700 text-xs font-bold';
+      });
+      renderPhrases();
+    }
+
+    function renderPhrases() {
+      const grid = document.getElementById('phrases-grid');
+      if (!grid) return;
+      const q = (document.getElementById('phrase-filter-input')?.value || '').toLowerCase().trim();
+      const filtered = PHRASES_DB.filter(p => {
+        const catOk = currentPhraseCat === 'all' || p.category === currentPhraseCat;
+        const textBlob = `${p.situation.vi} ${p.situation[nativeLang] || ''} ${p.utterances.vi.text}`.toLowerCase();
+        return catOk && (!q || textBlob.includes(q));
+      });
+
+      grid.innerHTML = filtered.map(p => {
+        const uVi = p.utterances.vi;
+        const uTarget = p.utterances[targetLang] || p.utterances.en;
+        return `
+          <div class="editorial-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="text-xs font-extrabold text-ussh-crimson">
+                ${p.situation[nativeLang] || p.situation.vi}
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#FAF7F2] border border-stone-200 space-y-1.5">
+                <div class="text-sm sm:text-base font-bold text-stone-900 leading-snug">${uVi.text}</div>
+                ${targetLang !== 'vi' ? `<div class="text-xs text-stone-600 pt-1 border-t border-stone-200/80">${LANG_META[targetLang].flag} ${uTarget.text}</div>` : ''}
+                <div class="text-[11px] text-stone-400 italic">${uTarget.phonetic || ''}</div>
+              </div>
+              <p class="text-xs text-stone-600 leading-relaxed">💡 ${p.tip[nativeLang] || p.tip.vi}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="speakUnifiedVoice(decodeURIComponent('${encodeURIComponent(uVi.text)}'), 'vi', this)" class="px-3 py-1.5 rounded-xl bg-ussh-crimson text-white text-xs font-bold flex items-center gap-1">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                  <span>Tiếng Việt</span>
+                </button>
+                <button type="button" onclick="speakUnifiedVoice(decodeURIComponent('${encodeURIComponent(uVi.text)}'), 'vi', this, 0.75)" class="px-2.5 py-1.5 rounded-xl border border-stone-200 text-stone-700 text-xs font-bold">
+                  0.75x
+                </button>
+                ${targetLang !== 'vi' ? `
+                  <button type="button" onclick="speakUnifiedVoice(decodeURIComponent('${encodeURIComponent(uTarget.text)}'), '${targetLang}', this)" class="px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs font-bold">
+                    ${LANG_META[targetLang].flag} Nghe
+                  </button>
+                ` : ''}
+              </div>
+              <button type="button" onclick="openShowCard(decodeURIComponent('${encodeURIComponent(uVi.text)}'), decodeURIComponent('${encodeURIComponent(uVi.phonetic || '')}'), 'vi')" class="px-3 py-1.5 rounded-xl bg-stone-900 text-white text-xs font-bold">
+                Phóng to
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openShowCard(text, phonetic, lang) {
+      showCardData = { text, phonetic, lang };
+      document.getElementById('sc-lang-label').textContent = `${LANG_META[lang]?.flag || '🇻🇳'} ${LANG_META[lang]?.label || 'Tiếng Việt'}`;
+      document.getElementById('sc-main-text').textContent = text;
+      document.getElementById('sc-phonetic-text').textContent = phonetic;
+      document.getElementById('show-card-modal').classList.remove('hidden');
+    }
+    function closeShowCard() {
+      document.getElementById('show-card-modal').classList.add('hidden');
+    }
+    function speakShowCard(rate, btn) {
+      speakUnifiedVoice(showCardData.text, showCardData.lang, btn, rate);
+    }
+
+    // ==================== 6 THANH ĐIỆU, NGỮ ÂM, THU ÂM & FLASHCARD ====================
+    function renderToneDrillGrid() {
+      const grid = document.getElementById('tone-drill-grid');
+      const base = document.getElementById('tone-drill-base-select')?.value || 'ma';
+      if (!grid) return;
+      const items = SIX_TONE_GROUPS[base] || SIX_TONE_GROUPS.ma;
+      grid.innerHTML = items.map(t => `
+        <button type="button" onclick="speakUnifiedVoice('${t.word}', 'vi', this)" class="p-3 rounded-2xl border border-stone-200 bg-[#FAF7F2] hover:border-ussh-crimson hover:bg-rose-50/40 text-left transition-all space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-xl font-bold text-ussh-crimson">${t.word}</span>
+            <i data-lucide="volume-2" class="w-3.5 h-3.5 text-ussh-crimson"></i>
+          </div>
+          <div class="text-[11px] font-bold text-stone-800">${t.tone}</div>
+          <div class="text-[10px] text-stone-500 leading-snug">${t.desc}</div>
+        </button>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function playFullSixToneSequence(btn) {
+      const base = document.getElementById('tone-drill-base-select')?.value || 'ma';
+      const seq = (SIX_TONE_GROUPS[base] || SIX_TONE_GROUPS.ma).map(i => i.word).join(', ');
+      speakUnifiedVoice(seq, 'vi', btn);
+    }
+
+    function renderRegionalDialectList() {
+      const box = document.getElementById('regional-dialect-list');
+      if (!box) return;
+      box.innerHTML = REGIONAL_DIALECTS_DB.map(d => `
+        <div class="p-3 rounded-2xl border border-stone-200 bg-[#FAF7F2] space-y-1.5">
+          <div class="text-xs font-extrabold text-stone-900">${d.meaning}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <button type="button" onclick="speakUnifiedVoice(decodeURIComponent('${encodeURIComponent(d.north)}'), 'vi', this)" class="px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 hover:border-ussh-crimson text-left flex items-center justify-between">
+              <span><strong>Bắc:</strong> ${d.north}</span>
+              <i data-lucide="volume-2" class="w-3.5 h-3.5 text-ussh-crimson shrink-0"></i>
+            </button>
+            <button type="button" onclick="speakUnifiedVoice(decodeURIComponent('${encodeURIComponent(d.south)}'), 'vi', this)" class="px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 hover:border-ussh-crimson text-left flex items-center justify-between">
+              <span><strong>Trung/Nam:</strong> ${d.south}</span>
+              <i data-lucide="volume-2" class="w-3.5 h-3.5 text-ussh-crimson shrink-0"></i>
+            </button>
+          </div>
+          <div class="text-[11px] text-stone-500">${d.note}</div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function initPracticeStudio() {
+      const sel = document.getElementById('practice-sentence-select');
+      if (sel) {
+        sel.innerHTML = PHRASES_DB.map((p, idx) => `<option value="${idx}">Câu ${idx + 1}: ${p.situation.vi.slice(0, 34)}...</option>`).join('');
+      }
+      loadPracticeSentence();
+      renderFlashcard();
+    }
+
+    function loadPracticeSentence() {
+      const sel = document.getElementById('practice-sentence-select');
+      practiceIdx = parseInt(sel?.value || '0', 10) || 0;
+      const item = PHRASES_DB[practiceIdx] || PHRASES_DB[0];
+      document.getElementById('practice-target-text').textContent = item.utterances.vi.text;
+      document.getElementById('practice-phonetic-text').textContent = item.utterances.vi.phonetic;
+    }
+
+    function speakPracticeTarget(rate, btn) {
+      const item = PHRASES_DB[practiceIdx] || PHRASES_DB[0];
+      speakUnifiedVoice(item.utterances.vi.text, 'vi', btn, rate);
+    }
+
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recordedAudioUrl = null;
+    let isRecording = false;
+
+    async function toggleVoiceRecording() {
+      const label = document.getElementById('record-btn-label');
+      const status = document.getElementById('recording-status-text');
+      const playBtn = document.getElementById('play-my-recording-btn');
+
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recordedChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+            if (recordedAudioUrl) URL.revokeObjectURL(recordedAudioUrl);
+            recordedAudioUrl = URL.createObjectURL(blob);
+            playBtn.classList.remove('hidden');
+            status.textContent = 'Đã lưu bản thu! Bấm nghe lại để đối chiếu.';
+            stats.recorded++;
+            saveStats();
+            stream.getTracks().forEach(t => t.stop());
+          };
+          mediaRecorder.start();
+          isRecording = true;
+          label.textContent = 'Đang thu âm... Bấm dừng';
+          status.textContent = 'Hãy đọc chậm và rõ từng thanh điệu...';
+        } catch (_) {
+          showToast('Trình duyệt chưa cấp quyền micro');
+        }
+      } else {
+        if (mediaRecorder) mediaRecorder.stop();
+        isRecording = false;
+        label.textContent = 'Bấm thu âm giọng bạn';
+      }
+    }
+
+    function playUserRecording() {
+      if (!recordedAudioUrl) return;
+      const audio = new Audio(recordedAudioUrl);
+      audio.play().catch(() => {});
+    }
+
+    function renderFlashcard() {
+      const card = GLOSSARY_DB[flashcardIdx % GLOSSARY_DB.length];
+      document.getElementById('flashcard-counter-text').textContent = `Thẻ ${(flashcardIdx % GLOSSARY_DB.length) + 1} / ${GLOSSARY_DB.length}`;
+      if (!flashcardFlipped) {
+        document.getElementById('fc-badge-side').textContent = 'Mặt trước • Chạm vào thẻ để lật nghĩa';
+        document.getElementById('fc-main-word').textContent = card.term;
+        document.getElementById('fc-sub-detail').textContent = '';
+      } else {
+        document.getElementById('fc-badge-side').textContent = 'Mặt sau • Nghĩa & Ví dụ';
+        document.getElementById('fc-main-word').textContent = card.meaning[nativeLang] || card.meaning.vi;
+        document.getElementById('fc-sub-detail').textContent = `Ví dụ: "${card.example}"`;
+      }
+    }
+    function flipFlashcard() { flashcardFlipped = !flashcardFlipped; renderFlashcard(); }
+    function nextFlashcard() { flashcardIdx = (flashcardIdx + 1) % GLOSSARY_DB.length; flashcardFlipped = false; renderFlashcard(); }
+    function prevFlashcard() { flashcardIdx = (flashcardIdx - 1 + GLOSSARY_DB.length) % GLOSSARY_DB.length; flashcardFlipped = false; renderFlashcard(); }
+    function speakCurrentFlashcard(btn) {
+      const card = GLOSSARY_DB[flashcardIdx % GLOSSARY_DB.length];
+      speakUnifiedVoice(card.term, 'vi', btn);
+    }
+    function rateFlashcard(mastered) {
+      if (mastered) { stats.mastered++; saveStats(); showToast('Đã đánh dấu thuộc từ này ✓'); }
+      nextFlashcard();
+    }
+
+    // ==================== DỊCH NGỮ CẢNH & GIẢI THÍCH SLIDE ====================
+    function fillContextTransSample(text, ctx) {
+      document.getElementById('trans-input-text').value = text;
+      document.getElementById('trans-context-select').value = ctx;
+      runIntegratedTranslate();
+    }
+
+    function runIntegratedTranslate() {
+      const raw = (document.getElementById('trans-input-text')?.value || '').trim();
+      const ctxMode = document.getElementById('trans-context-select')?.value || 'slide';
+      const tLang = document.getElementById('trans-target-lang')?.value || 'vi';
+      const outBox = document.getElementById('trans-output-box');
+      const nuancePanel = document.getElementById('trans-nuance-panel');
+      const nuanceAlert = document.getElementById('trans-nuance-alert');
+      const tiersGrid = document.getElementById('trans-tiers-grid');
+      if (!raw) return;
+
+      if (ctxMode === 'slide') {
+        const slideNotes = {
+          vi: `🧩 Diễn giải trọn ý từ từ khóa "${raw}": Slide bài giảng thường chỉ ghi các khái niệm trụ cột. Khi ôn tập, bạn hãy nối thành 3 bước: (1) Định nghĩa từng khái niệm trong bối cảnh KHXH&NV, (2) Mối quan hệ tác động giữa chúng, và (3) Một ví dụ thực tiễn cụ thể.`,
+          en: `🧩 Full Slide Expansion for "${raw}": Slides only list anchor keywords. Connect them in 3 steps: (1) Define each concept, (2) Explain how they interact, and (3) Add one concrete example.`,
+          ko: `🧩 슬라이드 키워드 전체 풀이 ("${raw}"): ① 각 개념 정의, ② 개념 간 상호 관계, ③ 구체적 사례 순서로 연결해 이해하세요.`,
+          ja: `🧩 スライドキーワード全体解説（「${raw}」）：①概念の定義、②関係性、③具体例の3段階でつなげて理解しましょう。`,
+          zh: `🧩 幻灯片关键词完整解读（“${raw}”）：建议按三步串联：① 界定概念含义；② 说明关键词之间的关系；③ 结合具体案例说明。`
+        };
+        outBox.textContent = slideNotes[tLang] || slideNotes.vi;
+        nuancePanel.classList.remove('hidden');
+        nuanceAlert.textContent = '💡 Mẹo nghe giảng: Khi slide chỉ có từ khóa ngắn mà giảng viên nói nhanh, bạn có thể dùng ngay 1 trong 3 mẫu câu bên dưới để hỏi lại.';
+        tiersGrid.innerHTML = [
+          { label: 'Hỏi thầy/cô cuối giờ', text: 'Thưa thầy/cô, thầy/cô giải thích rõ hơn mối liên hệ giữa các từ khóa trên slide này giúp em với ạ?' },
+          { label: 'Hỏi bạn cùng bàn', text: 'Bạn ơi, slide này chỉ ghi từ khóa, ý chính thầy vừa giảng là gì vậy?' },
+          { label: 'Xin ví dụ minh họa', text: 'Thưa thầy/cô, em xin một ví dụ thực tế cho khái niệm này được không ạ?' }
+        ].map(t => `
+          <div class="p-3 rounded-2xl bg-white border border-stone-200 space-y-1">
+            <div class="text-[11px] font-extrabold text-ussh-crimson">${t.label}</div>
+            <div class="text-xs text-stone-800">${t.text}</div>
+          </div>
+        `).join('');
+        return;
+      }
+
+      const lower = raw.toLowerCase();
+      const match = CONTEXT_TRANSLATION_BANK.find(item => item.keys.some(k => lower.includes(k)));
+      if (match) {
+        outBox.textContent = match.outputs[tLang] || match.outputs.vi;
+        nuancePanel.classList.remove('hidden');
+        nuanceAlert.textContent = match.nuance;
+        tiersGrid.innerHTML = match.tiers.map(t => `
+          <div class="p-3 rounded-2xl bg-white border border-stone-200 space-y-1">
+            <div class="text-[11px] font-extrabold text-ussh-crimson">${t.label}</div>
+            <div class="text-xs text-stone-800">${t.text}</div>
+          </div>
+        `).join('');
+      } else {
+        outBox.textContent = `[${LANG_META[tLang]?.label || 'Tiếng Việt'}] Bản diễn đạt tự nhiên theo bối cảnh: "${raw}"`;
+        nuancePanel.classList.remove('hidden');
+        nuanceAlert.textContent = '💡 Gợi ý: Khi giao tiếp trên lớp nên thêm "Thưa thầy/cô... ạ"; khi nói chuyện đời sống nên dùng câu ngắn gọn, thân thiện.';
+        tiersGrid.innerHTML = [
+          { label: 'Lịch sự trên giảng đường', text: `Thưa thầy/cô, ${raw.toLowerCase()} ạ.` },
+          { label: 'Thân mật với bạn nhóm', text: `Mọi người ơi, ${raw.toLowerCase()} nhé!` },
+          { label: 'Đời sống hằng ngày', text: `${raw} giúp em/mình với ạ.` }
+        ].map(t => `
+          <div class="p-3 rounded-2xl bg-white border border-stone-200 space-y-1">
+            <div class="text-[11px] font-extrabold text-ussh-crimson">${t.label}</div>
+            <div class="text-xs text-stone-800">${t.text}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function speakTranslatedOutput(btn) {
+      const txt = document.getElementById('trans-output-box')?.textContent || '';
+      const tLang = document.getElementById('trans-target-lang')?.value || 'vi';
+      speakUnifiedVoice(txt, tLang, btn);
+    }
+
+    function filterGlossaryCat(cat) {
+      currentGlossaryCat = cat;
+      document.querySelectorAll('.glo-tab').forEach(btn => {
+        const active = btn.textContent.toLowerCase().includes(
+          cat === 'all' ? 'tất cả' : cat === 'slang' ? 'lóng' : cat === 'academic' ? 'học vụ' : 'chuyên'
+        );
+        btn.className = active
+          ? 'glo-tab px-3 py-1 rounded-full bg-stone-900 text-white text-xs font-bold'
+          : 'glo-tab px-3 py-1 rounded-full bg-white border border-stone-200 text-stone-700 text-xs font-bold';
+      });
+      renderGlossary();
+    }
+
+    function renderGlossary() {
+      const grid = document.getElementById('glossary-grid');
+      if (!grid) return;
+      const items = GLOSSARY_DB.filter(g => currentGlossaryCat === 'all' || g.cat === currentGlossaryCat);
+      grid.innerHTML = items.map(g => `
+        <div class="editorial-card rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-base text-ussh-crimson">${g.term}</span>
+            <button type="button" onclick="speakUnifiedVoice('${g.term}', 'vi', this)" class="w-7 h-7 rounded-lg bg-rose-50 text-ussh-crimson flex items-center justify-center">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <p class="text-xs text-stone-700 leading-relaxed">${g.meaning[nativeLang] || g.meaning.vi}</p>
+          <p class="text-[11px] text-stone-500 italic">VD: "${g.example}"</p>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== HIỂU NHẦM VĂN HÓA ====================
+    function renderCulture() {
+      const grid = document.getElementById('culture-grid');
+      if (!grid) return;
+      grid.innerHTML = CULTURE_DB.map(c => `
+        <div class="editorial-card rounded-3xl p-5 space-y-3">
+          <span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-900 text-xs font-extrabold">${c.badge}</span>
+          <div class="p-4 rounded-2xl bg-stone-900 text-white space-y-1">
+            <div class="font-display text-lg font-bold text-amber-300">${c.phrase}</div>
+            <p class="text-xs text-stone-300">${c.situation}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <strong class="text-ussh-forest block mb-1">🇻🇳 Ý định thực tế:</strong>
+              <span class="text-stone-700">${c.vnIntent}</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <strong class="text-amber-900 block mb-1">🌍 Dễ hiểu nhầm thành:</strong>
+              <span class="text-stone-700">${c.intlConfusion}</span>
+            </div>
+          </div>
+          <div class="text-xs font-semibold text-stone-700 bg-[#FAF7F2] p-3 rounded-xl border border-stone-200">
+            💡 ${c.tip}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== CỘNG ĐỒNG: CÀ PHÊ 15' & HỎI ẨN DANH ====================
+    function switchCommunitySubtab(sub) {
+      const bPanel = document.getElementById('community-buddies-panel');
+      const aPanel = document.getElementById('community-ask-panel');
+      const bBtn = document.getElementById('subtab-buddies-btn');
+      const aBtn = document.getElementById('subtab-ask-btn');
+      if (sub === 'buddies') {
+        bPanel.classList.remove('hidden');
+        aPanel.classList.add('hidden');
+        bBtn.className = 'px-3.5 py-1.5 rounded-xl bg-ussh-crimson text-white text-xs font-bold';
+        aBtn.className = 'px-3.5 py-1.5 rounded-xl text-stone-700 text-xs font-bold';
+      } else {
+        bPanel.classList.add('hidden');
+        aPanel.classList.remove('hidden');
+        aBtn.className = 'px-3.5 py-1.5 rounded-xl bg-ussh-crimson text-white text-xs font-bold';
+        bBtn.className = 'px-3.5 py-1.5 rounded-xl text-stone-700 text-xs font-bold';
+      }
+    }
+
+    function togglePostCoffeeForm() {
+      document.getElementById('post-coffee-form')?.classList.toggle('hidden');
+    }
+
+    function submitMyCoffeePost(e) {
+      e.preventDefault();
+      const name = document.getElementById('my-coffee-name').value.trim();
+      const purpose = document.getElementById('my-coffee-purpose').value;
+      const spot = document.getElementById('my-coffee-spot').value;
+      const bill = document.getElementById('my-coffee-bill').value;
+      const note = document.getElementById('my-coffee-note').value.trim();
+      if (!name || !note) return;
+
+      myCoffeePosts.unshift({
+        id: 'my_' + Date.now(),
+        name,
+        avatar: name.slice(0, 2).toUpperCase(),
+        purpose,
+        role: 'Bài mời của bạn • USSH',
+        native: nativeLang,
+        learning: [targetLang],
+        quickSpot: spot,
+        freeSlot: `15p quanh trường • ${bill}`,
+        intro: note,
+        isMine: true
+      });
+      localStorage.setItem('ussh_my_coffee_posts', JSON.stringify(myCoffeePosts));
+      e.target.reset();
+      togglePostCoffeeForm();
+      renderBuddies();
+      showToast('Đã đăng lời mời Cà phê 15\'');
+    }
+
+    function renderBuddies() {
+      const grid = document.getElementById('buddies-grid');
+      if (!grid) return;
+      const pFilter = document.getElementById('buddy-purpose-filter')?.value || 'all';
+      const all = [...myCoffeePosts, ...BUDDIES_DB].filter(b => pFilter === 'all' || b.purpose === pFilter);
+
+      grid.innerHTML = all.map(b => {
+        const pBadge = b.purpose === 'newcomer'
+          ? '🤝 Đồng hành bạn mới sang'
+          : b.purpose === 'study'
+            ? '📚 Học bài & Hỏi đáp nhanh'
+            : '🗣️ Làm quen & Giao lưu 15\'';
+        return `
+          <div class="editorial-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-2xl bg-ussh-crimson text-amber-100 font-bold text-xs flex items-center justify-center">${b.avatar}</div>
+                  <div>
+                    <div class="font-bold text-sm text-stone-900">${b.name}</div>
+                    <div class="text-[11px] text-stone-500">${b.role}</div>
+                  </div>
+                </div>
+              </div>
+              <span class="inline-block px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-950 text-[11px] font-bold">${pBadge}</span>
+              <p class="text-xs text-stone-700 leading-relaxed">${b.intro}</p>
+              <div class="text-[11px] text-stone-500">📍 ${b.quickSpot} • ⏱️ ${b.freeSlot}</div>
+            </div>
+            <button type="button" onclick="openConnectModal('${b.id}')" class="w-full py-2.5 rounded-2xl bg-stone-900 hover:bg-ussh-crimson text-white text-xs font-bold transition-colors">
+              Mở khung chat & Hẹn 15'
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openConnectModal(buddyId) {
+      const all = [...myCoffeePosts, ...BUDDIES_DB];
+      selectedBuddy = all.find(b => b.id === buddyId) || all[0];
+      document.getElementById('conn-modal-partner').textContent = `Cà phê 15' cùng ${selectedBuddy.name}`;
+      document.getElementById('conn-modal-sub').textContent = `${selectedBuddy.role} • ${selectedBuddy.quickSpot}`;
+      document.getElementById('conn-spot-select').value = selectedBuddy.quickSpot || 'Sân nhà E';
+      updateIcebreakerByOptions();
+      renderCoffeeChatLog();
+      document.getElementById('connect-modal').classList.remove('hidden');
+    }
+
+    function closeConnectModal() {
+      document.getElementById('connect-modal').classList.add('hidden');
+    }
+
+    function updateIcebreakerByOptions() {
+      if (!selectedBuddy) return;
+      const spot = document.getElementById('conn-spot-select').value;
+      const bill = document.getElementById('conn-bill-select').value;
+      const chips = [
+        `Chào ${selectedBuddy.name}! Mình mới sang học ở USSH, hẹn bạn 15 phút ở ${spot} (${bill}) làm quen nhé?`,
+        `Chào ${selectedBuddy.name}, cuối tiết này mình ngồi 15 phút ở ${spot} hỏi nhanh vài từ khóa bài giảng được không?`,
+        `Cảm ơn ${selectedBuddy.name} nhé! Hôm nay mình có tiết sát giờ nên hẹn dịp khác ở ${spot} nha!`
+      ];
+      document.getElementById('icebreaker-chips').innerHTML = chips.map((c, idx) => `
+        <button type="button" onclick="document.getElementById('conn-message-input').value = decodeURIComponent('${encodeURIComponent(c)}')" class="px-2.5 py-1 rounded-xl bg-[#FAF7F2] hover:bg-rose-50 border border-stone-200 text-[11px] font-semibold text-stone-700 text-left">
+          ${idx === 2 ? '🙏 Từ chối khéo / Hẹn dịp khác' : `💬 Gợi ý ${idx + 1}`}
+        </button>
+      `).join('');
+      document.getElementById('conn-message-input').value = chips[0];
+    }
+
+    function renderCoffeeChatLog() {
+      if (!selectedBuddy) return;
+      const box = document.getElementById('coffee-chat-log');
+      const msgs = coffeeThreads[selectedBuddy.id] || [];
+      if (!msgs.length) {
+        box.innerHTML = `<div class="text-stone-400 text-center py-4">Chưa có tin nhắn nào. Hãy chọn gợi ý hoặc gõ lời nhắn bên dưới!</div>`;
+        return;
+      }
+      box.innerHTML = msgs.map(m => `
+        <div class="flex flex-col items-end">
+          <div class="px-3 py-2 rounded-2xl bg-ussh-crimson text-white max-w-[85%]">${m.text}</div>
+          <span class="text-[10px] text-stone-400 mt-0.5">${m.time}</span>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function submitConnectRequest(e) {
+      e.preventDefault();
+      if (!selectedBuddy) return;
+      const inp = document.getElementById('conn-message-input');
+      const text = (inp.value || '').trim();
+      if (!text) return;
+      if (!coffeeThreads[selectedBuddy.id]) coffeeThreads[selectedBuddy.id] = [];
+      coffeeThreads[selectedBuddy.id].push({
+        text,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      localStorage.setItem('ussh_coffee_threads', JSON.stringify(coffeeThreads));
+      inp.value = '';
+      renderCoffeeChatLog();
+      showToast('Đã gửi tin nhắn hẹn Cà phê 15\'');
+    }
+
+    function toggleAskAnonymousMode() {
+      const cb = document.getElementById('ask-anonymous-toggle');
+      const authorInp = document.getElementById('ask-author-input');
+      if (!cb || !authorInp) return;
+      if (cb.checked) {
+        authorInp.value = 'Sinh viên ẩn danh 🎭';
+        authorInp.readOnly = true;
+      } else {
+        authorInp.value = '';
+        authorInp.readOnly = false;
+      }
+    }
+
+    function submitAskPost(e) {
+      e.preventDefault();
+      const type = document.getElementById('ask-type-input').value;
+      const isAnon = document.getElementById('ask-anonymous-toggle').checked;
+      const author = isAnon ? 'Sinh viên ẩn danh 🎭' : document.getElementById('ask-author-input').value.trim();
+      const course = document.getElementById('ask-course-input').value.trim();
+      const content = document.getElementById('ask-content-input').value.trim();
+      if (!author || !content) return;
+      askPosts.unshift({ id: 'a_' + Date.now(), type, author, course, content, replies: [] });
+      localStorage.setItem('ussh_ask_posts', JSON.stringify(askPosts));
+      e.target.reset();
+      document.getElementById('ask-author-input').readOnly = false;
+      renderAskPosts();
+      showToast('Đã đăng câu hỏi');
+    }
+
+    function renderAskPosts() {
+      const list = document.getElementById('ask-posts-list');
+      if (!list) return;
+      const labels = {
+        slang_joke: '😂 Câu nói nhanh / Câu đùa trên lớp',
+        decode: '📖 Giải thích từ khóa slide',
+        discuss: '💬 Thảo luận nhóm'
+      };
+      list.innerHTML = askPosts.map(p => `
+        <div class="editorial-card rounded-3xl p-4 sm:p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-ussh-crimson">${p.author}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-ussh-crimson text-[10px] font-bold">${labels[p.type] || '💬 Hỏi đáp'}</span>
+            </div>
+            <span class="text-stone-500">${p.course}</span>
+          </div>
+          <p class="text-sm text-stone-800 leading-relaxed">${p.content}</p>
+          ${(p.replies && p.replies.length) ? `
+            <div class="p-3 rounded-2xl bg-[#FAF7F2] border border-stone-200 text-xs text-stone-700 space-y-1">
+              <div class="font-extrabold text-ussh-forest">💡 Giải mã từ bạn học:</div>
+              ${p.replies.map(r => `<p>${r}</p>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    // ==================== TRỢ LÝ AI CHATBOT ====================
+    function toggleAiChatbot() {
+      const win = document.getElementById('ai-chatbot-window');
+      win.classList.toggle('hidden');
+      const box = document.getElementById('ai-chat-messages');
+      if (box && !box.innerHTML.trim()) {
+        box.innerHTML = `<div class="p-3 rounded-2xl bg-white border border-stone-200 text-stone-700">Chào bạn! Bạn cần mình giúp diễn giải từ khóa slide, phân biệt thanh điệu hay gợi ý câu xin giảng viên nói chậm nào?</div>`;
+      }
+    }
+
+    function sendAiChatMessage(e) {
+      e.preventDefault();
+      const inp = document.getElementById('ai-chat-input');
+      const q = (inp.value || '').trim();
+      if (!q) return;
+      const box = document.getElementById('ai-chat-messages');
+      box.innerHTML += `<div class="p-2.5 rounded-2xl bg-ussh-crimson text-white ml-8">${q}</div>`;
+      inp.value = '';
+
+      let reply = 'Bạn có thể thử dùng câu: “Thưa thầy/cô, chỗ này em chưa nghe rõ, thầy/cô giải thích chậm lại giúp em bằng một ví dụ được không ạ?”';
+      if (q.toLowerCase().includes('slide')) {
+        reply = 'Với slide chỉ có từ khóa ngắn, bạn hãy gõ 2–3 từ khóa đó vào mục “Dịch & Slide” rồi chọn chế độ 🧩 Giải thích trọn ý từ từ khóa Slide nhé!';
+      } else if (q.toLowerCase().includes('thanh')) {
+        reply = 'Tiếng Việt có 6 thanh điệu (ngang, huyền, sắc, hỏi, ngã, nặng). Bạn mở tab “Thanh điệu” để nghe thử nhóm âm ma – mà – má – mả – mã – mạ nhé!';
+      }
+      setTimeout(() => {
+        box.innerHTML += `<div class="p-3 rounded-2xl bg-white border border-stone-200 text-stone-800 mr-6">${reply}</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 250);
+    }
+
+    // ==================== KHỞI CHẠY ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      probeLocalWavFilesOnce();
+      document.getElementById('header-native-lang').value = nativeLang;
+      document.getElementById('header-target-lang').value = targetLang;
+      setUnifiedSpeechRate(unifiedSpeechRate);
+      saveStats();
+      startSplashGreetingCycle();
+      renderPhrases();
+      renderToneDrillGrid();
+      renderRegionalDialectList();
+      initPracticeStudio();
+      renderGlossary();
+      renderCulture();
+      renderBuddies();
+      renderAskPosts();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
